@@ -479,19 +479,18 @@ html.motion .step.is-lit p { transition-delay: calc(var(--d, 0s) + var(--stagger
 /* ==========================================================================
    Team
    ========================================================================== */
-.team { background: var(--pane); overflow: clip; }
+.team { background: var(--pane); overflow: clip; padding-bottom: var(--sp-8); }
+.team + .quote { padding-top: clamp(64px, 6vw, 80px); }
 .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); }
-.team-photo { aspect-ratio: 3.5 / 4; }
-.team-photo img { object-position: center top; }
-/* the first portrait is a wider shot: zoom so head size matches the others */
-.team-card:first-child .team-photo img { transform: scale(1.5); transform-origin: 62% 67%; }
+/* the files are already cropped to this shape with equal headroom: show them whole */
+.team-photo { aspect-ratio: 4 / 5; }
+.team-photo .pane-inner { inset: 0; }
 .team-card h3 { margin-top: var(--sp-5); font-family: var(--font-display); font-weight: 300; font-size: 30px; }
 .team-role { display: block; margin-top: var(--sp-1); font-size: 15px; }
 .team-social { display: flex; gap: var(--sp-2); margin-top: var(--sp-4); }
 .team-social button { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: #fff; color: var(--ink); border-radius: 50%; transition: background-color 0.25s, color 0.25s; }
 .team-social button:hover { background: var(--water); color: #fff; }
 .team-social svg { width: 16px; height: 16px; }
-.team-cta { margin-top: var(--sp-8); }
 @media (max-width: 640px) { .team-grid { grid-template-columns: minmax(0, 340px); justify-content: center; gap: var(--sp-7); } }
 
 /* ==========================================================================
