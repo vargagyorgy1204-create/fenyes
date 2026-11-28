@@ -1909,8 +1909,6 @@ section { position: relative; }
   .footer-disclaimer { padding-bottom: 88px; }
 }
 
-.sample { font-size: 12px; font-weight: 400; opacity: 0.9; }
-
 /* Demo social buttons: nothing opens, just a small pop */
 .social-demo { border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
 .social-demo.pop { animation: social-pop 0.45s var(--ease); }
