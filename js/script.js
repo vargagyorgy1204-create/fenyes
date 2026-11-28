@@ -12,6 +12,7 @@
   var header = document.getElementById('header');
   var backToTop = document.getElementById('backToTop');
   var progress = document.getElementById('scrollProgress');
+  var footerEnd = document.getElementById('footerEnd');
   var navLinks = document.getElementById('navLinks');
   var navItems = navLinks.querySelectorAll('a');
   // page order matters: the last section above the header wins
@@ -26,6 +27,9 @@
     var max = root.scrollHeight - window.innerHeight;
     header.classList.toggle('scrolled', y > 8);
     backToTop.classList.toggle('visible', y > 600);
+    // ride above the footer's closing block so it never covers it
+    var lift = window.innerHeight - footerEnd.getBoundingClientRect().top - 16;
+    backToTop.style.setProperty('--lift', Math.max(0, lift) + 'px');
     progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
 
     var current = sections[0];
@@ -40,6 +44,7 @@
   document.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
+  window.addEventListener('resize', onScroll);
   onScroll();
 
   backToTop.addEventListener('click', function () {
