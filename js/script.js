@@ -3,24 +3,6 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var headerButton = document.querySelector('.nav-actions > a.btn-primary');
-  if (headerButton) {
-    var headerButtonText = headerButton.textContent.trim();
-    var letterGroup = document.createElement('span');
-    letterGroup.className = 'header-button-letter-group';
-    headerButton.textContent = '';
-
-    Array.from(headerButtonText).forEach(function (character, index) {
-      var letter = document.createElement('span');
-      letter.className = 'header-button-letter';
-      letter.textContent = character === ' ' ? '\u00a0' : character;
-      letter.style.setProperty('--letter-index', index);
-      letterGroup.appendChild(letter);
-    });
-
-    headerButton.appendChild(letterGroup);
-  }
-
   /* ---------------------------------------------------------
      Unified scroll loop — header shadow, back-to-top, progress
      bar and parallax all read/write in one rAF-batched pass so
@@ -270,13 +252,18 @@
   --------------------------------------------------------- */
   var quoteForm = document.getElementById('quoteForm');
   if (quoteForm) {
-    var quoteStatus = document.getElementById('quoteStatus');
     quoteForm.addEventListener('submit', function (e) {
       e.preventDefault();
+      var card = document.getElementById('quoteCard');
+      var success = document.getElementById('quoteSuccess');
+      card.style.minHeight = card.offsetHeight + 'px'; // no page jump
       quoteForm.reset();
-      quoteStatus.textContent = 'Köszönjük! Ez egy demó oldal, az űrlap nem küld adatot.';
+      quoteForm.hidden = true;
+      card.classList.add('is-sent');
+      success.querySelector('.quote-success-icon').hidden = false;
+      document.getElementById('quoteStatus').textContent = 'Köszönjük! Ez egy demó oldal, az űrlap nem küld adatot.';
+      success.focus({ preventScroll: true });
     });
-    quoteForm.addEventListener('input', function () { quoteStatus.textContent = ''; });
   }
 
   /* ---------------------------------------------------------

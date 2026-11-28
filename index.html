@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Fényes — koncepció">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=35">
+<link rel="stylesheet" href="css/style.css?v=36">
 </head>
 <body>
 
@@ -623,43 +623,71 @@
 
 <!-- ===================== DEMO QUOTE FORM ===================== -->
 <section class="section-pad quote" id="arajanlat">
-  <div class="container">
-    <div class="section-head center">
+  <div class="quote-blob" aria-hidden="true"></div>
+  <div class="container quote-grid">
+    <div class="quote-intro reveal reveal--left in-view">
+      <span class="eyebrow">Ajánlatkérés</span>
       <h2>Kérjen ingyenes árajánlatot</h2>
-      <p>Töltse ki az űrlapot, és hamarosan felvesszük Önnel a kapcsolatot. (Demó: az űrlap nem küld adatot.)</p>
+      <p>Töltse ki az űrlapot, és 24 órán belül felvesszük Önnel a kapcsolatot.</p>
     </div>
-    <form class="quote-form" id="quoteForm" method="dialog">
-      <div class="field">
-        <label for="qName">Név</label>
-        <input id="qName" name="name" type="text" autocomplete="name" required>
+
+    <div class="quote-card reveal reveal--right in-view" id="quoteCard">
+      <form class="quote-form" id="quoteForm" method="dialog">
+          <div class="field">
+            <label for="qName">Név</label>
+            <input id="qName" name="name" type="text" autocomplete="name" placeholder="Pl. Kovács Anna" required>
+          </div>
+          <div class="field">
+            <label for="qPhone">Telefonszám</label>
+            <input id="qPhone" name="phone" type="tel" autocomplete="tel" placeholder="+36 30 …" required>
+          </div>
+          <div class="field">
+            <label for="qEmail">E-mail cím</label>
+            <input id="qEmail" name="email" type="email" autocomplete="email" placeholder="pelda@example.com" required>
+          </div>
+          <div class="field">
+            <label for="qService">Szolgáltatás</label>
+            <span class="select-wrap">
+              <select id="qService" name="service" required>
+                <option value="">Kérjük, válasszon</option>
+                <option>Lakástakarítás</option>
+                <option>Irodatakarítás</option>
+                <option>Mélytakarítás</option>
+                <option>Költözési takarítás</option>
+                <option>Szőnyegtisztítás</option>
+                <option>Ablaktisztítás</option>
+              </select>
+              <i data-lucide="chevron-down" class="icon icon--sm" aria-hidden="true"></i>
+            </span>
+          </div>
+          <div class="field field--wide">
+            <label for="qMessage">Üzenet (nem kötelező)</label>
+            <textarea id="qMessage" name="message" rows="4" placeholder="Írja le röviden, miben segíthetünk…"></textarea>
+          </div>
+          <label class="consent field--wide">
+            <input type="checkbox" name="consent" required>
+            <span>Elfogadom az adatkezelési tájékoztatót.</span>
+          </label>
+          <button type="submit" class="btn btn-primary quote-submit field--wide">Árajánlatot kérek <i data-lucide="arrow-right" class="icon icon--sm" aria-hidden="true"></i></button>
+      </form>
+      <div class="quote-success" id="quoteSuccess" tabindex="-1">
+        <span class="quote-success-icon" aria-hidden="true" hidden><i data-lucide="check" class="icon icon--lg" aria-hidden="true"></i></span>
+        <p id="quoteStatus" role="status"></p>
       </div>
-      <div class="field">
-        <label for="qPhone">Telefonszám</label>
-        <input id="qPhone" name="phone" type="tel" autocomplete="tel" required>
-      </div>
-      <div class="field">
-        <label for="qEmail">E-mail cím</label>
-        <input id="qEmail" name="email" type="email" autocomplete="email" required>
-      </div>
-      <div class="field">
-        <label for="qService">Szolgáltatás</label>
-        <select id="qService" name="service" required>
-          <option value="">Kérjük, válasszon</option>
-          <option>Lakástakarítás</option>
-          <option>Irodatakarítás</option>
-          <option>Mélytakarítás</option>
-          <option>Költözési takarítás</option>
-          <option>Szőnyegtisztítás</option>
-          <option>Ablaktisztítás</option>
-        </select>
-      </div>
-      <div class="field field--wide">
-        <label for="qMessage">Üzenet (nem kötelező)</label>
-        <textarea id="qMessage" name="message" rows="4"></textarea>
-      </div>
-      <button type="submit" class="btn btn-primary field--wide">Árajánlatot kérek</button>
-      <p class="quote-status field--wide" id="quoteStatus" role="status"></p>
-    </form>
+    </div>
+
+    <div class="quote-extra reveal reveal--left reveal-delay-1 in-view">
+      <ul class="quote-benefits">
+        <li><span class="quote-benefit-icon"><i data-lucide="search-check" class="icon icon--sm" aria-hidden="true"></i></span>Ingyenes felmérés</li>
+        <li><span class="quote-benefit-icon"><i data-lucide="calendar-range" class="icon icon--sm" aria-hidden="true"></i></span>Rugalmas időpontok</li>
+        <li><span class="quote-benefit-icon"><i data-lucide="users-round" class="icon icon--sm" aria-hidden="true"></i></span>Megbízható, ellenőrzött csapat</li>
+      </ul>
+      <ul class="quote-contact">
+        <li><i data-lucide="phone" class="icon icon--sm" aria-hidden="true"></i><a href="tel:+36300000000">+36 30 000 0000</a></li>
+        <li><i data-lucide="mail" class="icon icon--sm" aria-hidden="true"></i><a href="mailto:info@example.com">info@example.com</a></li>
+        <li><i data-lucide="clock" class="icon icon--sm" aria-hidden="true"></i><span>H–P: 8:00–18:00<br>Szo: 9:00–14:00</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -754,6 +782,6 @@
 </button>
 
 <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
-<script src="js/script.js?v=8"></script>
+<script src="js/script.js?v=9"></script>
 </body>
 </html>
