@@ -6,42 +6,32 @@ Egyoldalas (single-page) céges weboldal takarítási szolgáltatást nyújtó v
 
 ## Áttekintés
 
-A weboldal egy modern, professzionális takarítási szolgáltató cég landing page-ét mutatja be: bemutatkozás, szolgáltatások, statisztikák, ügyfélvélemények, csapat és kapcsolatfelvételi lehetőségek egyetlen görgethető oldalon.
+Koncepció weboldal egy fiktív takarítócég számára, "Daylight" arculattal: hideg fehérek, üvegfelületek, fény és "tisztára törlés" mint mozgásmotívum.
 
-### Fő szekciók
+### Szekciók
 
-- **Fejléc** – navigáció, telefonszám, "Ingyenes Árajánlat" gomb, mobilon kihúzható menü
-- **Hero** – bemutatkozó szöveg, CTA gombok, kiemelt statisztika-jelvények
-- **Bizalmi sáv** – képzett szakemberek, környezetbarát szerek, garancia, rugalmas időbeosztás
-- **Szolgáltatások** – lakás-, iroda-, mély-, költözési, szőnyeg- és ablaktisztítás kártyák
-- **Statisztikák** – animált számlálók (ügyfelek, projektek, elégedettség, tapasztalat)
-- **Folyamat** – 4 lépéses "hogyan működik" bemutató
-- **Vélemények** – görgethető ügyfél-testimonial kártyák
-- **CTA banner** – gyors kapcsolatfelvételi felhívás
-- **Csapat** – munkatársak bemutatása fotókkal
-- **Árajánlatkérő űrlap** – demó, nem küld adatot
-- **Hírlevél feliratkozás** – demó
-- **Lábléc** – elérhetőségek, gyors linkek, közösségi média
+Fejléc, hero, szolgáltatások, előtte/utána csúszka, Rólunk, lépések, vélemények (megállítható futószalag), ajánlatkérő banner, csapat, árajánlatkérő űrlap (demó), lábléc hírlevéllel (demó).
 
 ## Technológia
 
-Tiszta, függőségmentes front-end stack — nincs build lépés, nincs keretrendszer:
+Statikus HTML, CSS és JavaScript, build lépés nélkül.
 
-- **HTML5** – szemantikus, akadálymentes jelölés
-- **CSS3** – egyedi stílusrendszer CSS változókkal (design token-ek), reszponzív rácsok, animációk
-- **Vanilla JavaScript** – mobilmenü, görgetésre aktiválódó animációk (`IntersectionObserver`), animált számlálók, testimonial csúszka, görgetési folyamatjelző sáv, finom parallax effekt
+- A szekciók belépő animációi CSS + `IntersectionObserver` alapúak (`js/script.js`).
+- A hero és a fotók parallaxa GSAP + ScrollTrigger; egeres gépeken Lenis simítja a görgetést (`js/motion.js`).
+- "Csökkentett mozgás" beállításnál minden statikus, és a külső animációs könyvtárak be sem töltődnek.
+- Saját tárhelyű betűtípusok (Newsreader, Hanken Grotesk), Lucide ikonok.
 
 ## Projektstruktúra
 
 ```
-├── index.html          # Az oldal teljes tartalma és szerkezete
-├── css/
-│   └── style.css        # Az összes stílus (design tokenek, layout, animációk)
-├── js/
-│   └── script.js        # Interaktivitás (menü, görgetési effektek, csúszka, űrlapok)
-├── images/               # Optimalizált fotók (hero, csapat, ügyfelek, szolgáltatások)
-├── fonts/               # Saját tárhelyű betűtípusok (Inter, Space Grotesk)
-├── og-image.jpg         # Megosztási kép (1200x630)
+├── index.html
+├── css/style.css
+├── js/script.js        # menü, belépők, számlálók, vélemények, csúszka, demó űrlapok
+├── js/motion.js        # hero és parallax (GSAP), Lenis
+├── vendor/             # GSAP, ScrollTrigger, Lenis (saját tárhelyen)
+├── fonts/
+├── images/             # WebP képek
+├── og-image.jpg
 └── .gitignore
 ```
 
@@ -62,7 +52,7 @@ Nincs szükség telepítésre vagy build folyamatra — az oldal statikus fájlo
 
 ## Reszponzivitás
 
-Az oldal teszteltre lett tervezve 375px-től 1440px-ig terjedő képernyőszélességeken (mobil, tablet, desktop), beleértve a mobilmenüt és a vízszintesen görgethető szekciókat is.
+360px-től 1920px-ig tesztelve.
 
 ## Licenc
 

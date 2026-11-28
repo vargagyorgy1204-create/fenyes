@@ -12,13 +12,15 @@
 <meta property="og:url" content="https://vargagyorgy1204-create.github.io/fenyes/">
 <meta property="og:title" content="Fényes Takarítás — koncepció weboldal">
 <meta property="og:description" content="Koncepció weboldal egy fiktív takarítócég számára.">
-<meta property="og:image" content="https://vargagyorgy1204-create.github.io/fenyes/og-image.jpg">
+<meta property="og:image" content="https://vargagyorgy1204-create.github.io/fenyes/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fényes — koncepció">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=36">
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=40">
+<script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');</script>
 </head>
 <body>
 
@@ -53,7 +55,7 @@
 <header class="header" id="header">
   <nav class="nav container">
     <a href="#top" class="logo">
-      <img src="images/logo-170.webp" srcset="images/logo-170.webp 1x, images/logo-340.webp 2x" alt="Fényes Takarítási Szerviz" class="logo-img" width="170" height="105">
+      <img src="images/logo-170.webp?v=2" srcset="images/logo-170.webp?v=2 1x, images/logo-340.webp?v=2 2x" alt="Fényes Takarítási Szerviz" class="logo-img" width="170" height="105">
     </a>
 
     <button class="nav-toggle" id="navToggle" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="navLinks">
@@ -96,154 +98,101 @@
 <main id="main">
 <div id="top"></div>
 
-<!-- ===================== HERO ===================== -->
-<section class="hero">
-  <div class="hero-blob hero-blob--1" aria-hidden="true"></div>
-  <div class="hero-blob hero-blob--2" aria-hidden="true"></div>
-  <div class="hero-blob hero-blob--3" aria-hidden="true"></div>
-  <div class="container">
-    <div class="hero-content">
-      <h1>
-        Nem csak takarítunk.
-        <span class="accent">Új életet lehelünk otthonába.</span>
+<!-- ===================== HERO (direction A: daylight) ===================== -->
+<section class="hero-x ha">
+  <div class="container ha-grid">
+    <div class="ha-copy">
+      <h1 class="rd-title">
+        <span class="rd-line">Nem csak takarítunk.</span>
+        <span class="rd-line">Új életet lehelünk otthonába.</span>
       </h1>
-      <p class="hero-text">Megbízható és környezetbarát takarítási szolgáltatások otthona és irodája számára. Tapasztalt szakembereink gondoskodnak róla, hogy tere makulátlanul ragyogjon —<br>minden alkalommal.</p>
-
-      <div class="hero-actions">
+      <p class="ha-lead rd-in">Megbízható és környezetbarát takarítási szolgáltatások otthona és irodája számára. Tapasztalt szakembereink gondoskodnak róla, hogy tere makulátlanul ragyogjon — minden alkalommal.</p>
+      <div class="rd-in"><div class="rd-actions">
         <a href="#arajanlat" class="btn btn-primary">Ingyenes árajánlat</a>
-        <a href="#szolgaltatasok" class="btn btn-outline-light">Szolgáltatásaink</a>
-      </div>
-
-      <div class="hero-proof">
-        <div class="avatar-stack">
-          <img src="images/avatar-1-96.webp" alt="Elégedett ügyfél" width="96" height="96">
-          <img src="images/avatar-2-96.webp" alt="Elégedett ügyfél" width="96" height="96">
-          <img src="images/avatar-3-96.webp" alt="Elégedett ügyfél" width="96" height="96">
-          <img src="images/avatar-4-96.webp" alt="Elégedett ügyfél" width="96" height="96">
-          <img src="images/avatar-5-96.webp" alt="Elégedett ügyfél" width="96" height="96">
-        </div>
-        <div class="hero-proof-text">
-          <span class="hero-rating">
-            <span class="hero-rating-score">4.9</span>
-            <span class="stars">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-            </span>
-          </span>
-          <strong>1200+ elégedett ügyfél</strong>
-        </div>
-      </div>
+        <a href="#szolgaltatasok" class="btn rd-btn-alt">Szolgáltatásaink</a>
+      </div></div>
+      <ul class="ha-facts rd-in">
+        <li class="ha-proof">
+          <div class="rd-avatars">
+            <img src="images/avatar-1-96.webp" alt="Elégedett ügyfél" width="96" height="96">
+            <img src="images/avatar-2-96.webp" alt="Elégedett ügyfél" width="96" height="96">
+            <img src="images/avatar-3-96.webp" alt="Elégedett ügyfél" width="96" height="96">
+            <img src="images/avatar-4-96.webp" alt="Elégedett ügyfél" width="96" height="96">
+            <img src="images/avatar-5-96.webp" alt="Elégedett ügyfél" width="96" height="96">
+          </div>
+          <div class="rd-proof-text">
+            <span class="rd-rating"><b>4.9</b> <span class="rd-stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon rd-star" aria-hidden="true"></i><i data-lucide="star" class="icon rd-star" aria-hidden="true"></i><i data-lucide="star" class="icon rd-star" aria-hidden="true"></i><i data-lucide="star" class="icon rd-star" aria-hidden="true"></i><i data-lucide="star" class="icon rd-star" aria-hidden="true"></i></span></span>
+            <span>1200+ elégedett ügyfél</span>
+          </div>
+        </li>
+        <li class="ha-fact"><b>10+</b><span>Év tapasztalat a szakmában</span></li>
+        <li class="ha-fact"><i data-lucide="badge-check" class="icon" aria-hidden="true"></i><span>Elégedettségi garancia</span></li>
+      </ul>
     </div>
-
-    <div class="hero-visual">
-      <div class="hero-photo-frame">
-        <img src="images/hero-cleaner-720.webp" srcset="images/hero-cleaner-420.webp 420w, images/hero-cleaner-720.webp 720w, images/hero-cleaner-1080.webp 1080w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 420px, 540px" alt="Mosolygó takarítónő tisztítószerrel a kezében" width="720" height="907" fetchpriority="high">
-      </div>
-      <div class="hero-badge hero-badge--experience">
-        <span class="num">10+</span>
-        <span class="label"><strong>Év tapasztalat a</strong><span>szakmában</span></span>
-      </div>
-      <div class="hero-badge hero-badge--rating">
-        <span class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
-        </span>
-        <span>
-          <strong>Elégedettségi garancia</strong>
-        </span>
-      </div>
+  </div>
+  <div class="ha-pane">
+    <div class="ha-photo">
+      <img src="images/hero-cleaner-720.webp" srcset="images/hero-cleaner-420.webp 420w, images/hero-cleaner-720.webp 720w, images/hero-cleaner-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 46vw" alt="Mosolygó takarítónő tisztítószerrel a kezében" width="720" height="907" fetchpriority="high">
     </div>
+    <div class="ha-glare" aria-hidden="true"></div>
+    <div class="ha-frost" aria-hidden="true"></div>
+    <div class="ha-blade" aria-hidden="true"></div>
   </div>
 </section>
 
 <!-- ===================== SERVICES ===================== -->
-<section class="section-pad" id="szolgaltatasok">
-  <div class="container">
-    <div class="sticky-split" id="servicesSticky">
-      <div class="sticky-panel">
-        <div class="sticky-panel-inner">
-          <span class="sticky-bg-num" aria-hidden="true">01</span>
-          <div class="sticky-panel-intro">
-            <h2>Takarítási megoldások az Ön igényeire szabva</h2>
-            <p>Az otthoni takarítástól az irodai mélytisztításig — mindent megtalál nálunk, amire szüksége lehet egy makulátlan térhez.</p>
-          </div>
-          <div class="process-fade">
-            <span class="sticky-badge"><i data-lucide="house" class="icon icon--lg"></i></span>
-            <span class="sticky-num">01</span>
-            <h3 class="sticky-title">Lakástakarítás</h3>
-          </div>
-        </div>
-      </div>
-
-      <div class="sticky-rows">
-        <div class="process-row">
-          <div class="sticky-row process-row-card is-active" data-icon="house" data-num="01" data-title="Lakástakarítás" aria-label="1. Lakástakarítás">
-            <span class="process-row-num" aria-hidden="true">01</span>
-            <span class="sticky-row-icon"><i data-lucide="house" class="icon"></i></span>
-            <p>Rendszeres vagy alkalmi takarítást biztosítunk otthonába, igényei szerint heti, kétheti vagy havi ütemezéssel. Minden szobát alaposan átnézünk — a konyhától a fürdőszobáig —, hogy mindig tiszta és barátságos legyen, amikor hazaér. Ön csak annyit tesz, hogy megnyitja az ajtót, a többit ránk bízhatja.</p>
-          </div>
-        </div>
-
-        <div class="process-row">
-          <div class="sticky-row process-row-card" data-icon="briefcase" data-num="02" data-title="Irodatakarítás" aria-label="2. Irodatakarítás">
-            <span class="process-row-num" aria-hidden="true">02</span>
-            <span class="sticky-row-icon"><i data-lucide="briefcase" class="icon"></i></span>
-            <p>Makulátlan és higiénikus munkakörnyezetet teremtünk vállalkozása és munkatársai számára, munkaidőn kívül is, hogy a mindennapi rutint ne zavarjuk. Közös terektől az egyéni irodákig mindent alaposan fertőtlenítünk és rendbe teszünk. Egy tiszta iroda nemcsak jól néz ki — a csapat produktivitását és egészségét is támogatja.</p>
-          </div>
-        </div>
-
-        <div class="process-row">
-          <div class="sticky-row process-row-card" data-icon="shield-check" data-num="03" data-title="Mélytakarítás" aria-label="3. Mélytakarítás">
-            <span class="process-row-num" aria-hidden="true">03</span>
-            <span class="sticky-row-icon"><i data-lucide="shield-check" class="icon"></i></span>
-            <p>Alapos, részletekre figyelő tisztítást végzünk minden zugban — a rejtett szennyeződésekig, ahová a mindennapi takarítás nem ér el. Ideális nagytakarításhoz, évszakváltáskor vagy különleges alkalmak előtt. Eredmény: egy tér, amely nemcsak tisztának tűnik, hanem valóban az is.</p>
-          </div>
-        </div>
-
-        <div class="process-row">
-          <div class="sticky-row process-row-card" data-icon="truck" data-num="04" data-title="Költözési takarítás" aria-label="4. Költözési takarítás">
-            <span class="process-row-num" aria-hidden="true">04</span>
-            <span class="sticky-row-icon"><i data-lucide="truck" class="icon"></i></span>
-            <p>Zökkenőmentes be- vagy kiköltözést biztosítunk friss, makulátlan lakótérrel — akár az előző lakóktól átvett, akár az új otthonába költöző Ön számára. Minden felületet, szekrényt és sarkot alaposan átnézünk, mielőtt bepakol vagy elköszön a régi otthontól. Egy gonddal kevesebb a költözés amúgy is zsúfolt napjaiból.</p>
-          </div>
-        </div>
-
-        <div class="process-row">
-          <div class="sticky-row process-row-card" data-icon="layers" data-num="05" data-title="Szőnyegtisztítás" aria-label="5. Szőnyegtisztítás">
-            <span class="process-row-num" aria-hidden="true">05</span>
-            <span class="sticky-row-icon"><i data-lucide="layers" class="icon"></i></span>
-            <p>Professzionális folttalanítást és mélytisztítást végzünk szőnyegeknek és kárpitoknak, speciális gépekkel és kíméletes tisztítószerekkel. Eltávolítjuk a beépült port, allergéneket és makacs foltokat, amelyeket a porszívó önmagában nem old meg. Szőnyege nemcsak tisztább, de frissebb és puhább is lesz.</p>
-          </div>
-        </div>
-
-        <div class="process-row">
-          <div class="sticky-row process-row-card" data-icon="app-window" data-num="06" data-title="Ablaktisztítás" aria-label="6. Ablaktisztítás">
-            <span class="process-row-num" aria-hidden="true">06</span>
-            <span class="sticky-row-icon"><i data-lucide="app-window" class="icon"></i></span>
-            <p>Csíkmentes, ragyogóan tiszta ablakokat biztosítunk — belülről és kívülről egyaránt, a keretek és párkányok részletes átnézésével. Magasban lévő vagy nehezen elérhető ablakokhoz is megfelelő eszközökkel és tapasztalattal rendelkezünk. Több természetes fény, tisztább kilátás — apró változás, amit azonnal észrevesz.</p>
-          </div>
-        </div>
-      </div>
+<section class="section services" id="szolgaltatasok">
+  <div class="container services-grid">
+    <div class="services-head">
+      <h2 data-reveal="heading">Takarítási megoldások az Ön igényeire szabva</h2>
+      <p data-reveal="rise">Az otthoni takarítástól az irodai mélytisztításig — mindent megtalál nálunk, amire szüksége lehet egy makulátlan térhez.</p>
+      <div data-reveal="rise"><a href="#arajanlat" class="btn btn-outline">Árajánlatot kérek</a></div>
     </div>
-
-    <div class="services-cta reveal in-view">
-      <a href="#arajanlat" class="btn btn-outline">Árajánlatot kérek</a>
-    </div>
+    <ul class="service-list">
+        <li class="service" data-reveal="rise">
+          <span class="service-icon"><i data-lucide="house" class="icon" aria-hidden="true"></i></span>
+          <h3>Lakástakarítás</h3>
+          <p>Rendszeres vagy alkalmi takarítást biztosítunk otthonába, igényei szerint heti, kétheti vagy havi ütemezéssel. Minden szobát alaposan átnézünk — a konyhától a fürdőszobáig —, hogy mindig tiszta és barátságos legyen, amikor hazaér. Ön csak annyit tesz, hogy megnyitja az ajtót, a többit ránk bízhatja.</p>
+        </li>
+        <li class="service" data-reveal="rise">
+          <span class="service-icon"><i data-lucide="briefcase" class="icon" aria-hidden="true"></i></span>
+          <h3>Irodatakarítás</h3>
+          <p>Makulátlan és higiénikus munkakörnyezetet teremtünk vállalkozása és munkatársai számára, munkaidőn kívül is, hogy a mindennapi rutint ne zavarjuk. Közös terektől az egyéni irodákig mindent alaposan fertőtlenítünk és rendbe teszünk. Egy tiszta iroda nemcsak jól néz ki — a csapat produktivitását és egészségét is támogatja.</p>
+        </li>
+        <li class="service" data-reveal="rise">
+          <span class="service-icon"><i data-lucide="shield-check" class="icon" aria-hidden="true"></i></span>
+          <h3>Mélytakarítás</h3>
+          <p>Alapos, részletekre figyelő tisztítást végzünk minden zugban — a rejtett szennyeződésekig, ahová a mindennapi takarítás nem ér el. Ideális nagytakarításhoz, évszakváltáskor vagy különleges alkalmak előtt. Eredmény: egy tér, amely nemcsak tisztának tűnik, hanem valóban az is.</p>
+        </li>
+        <li class="service" data-reveal="rise">
+          <span class="service-icon"><i data-lucide="truck" class="icon" aria-hidden="true"></i></span>
+          <h3>Költözési takarítás</h3>
+          <p>Zökkenőmentes be- vagy kiköltözést biztosítunk friss, makulátlan lakótérrel — akár az előző lakóktól átvett, akár az új otthonába költöző Ön számára. Minden felületet, szekrényt és sarkot alaposan átnézünk, mielőtt bepakol vagy elköszön a régi otthontól. Egy gonddal kevesebb a költözés amúgy is zsúfolt napjaiból.</p>
+        </li>
+        <li class="service" data-reveal="rise">
+          <span class="service-icon"><i data-lucide="layers" class="icon" aria-hidden="true"></i></span>
+          <h3>Szőnyegtisztítás</h3>
+          <p>Professzionális folttalanítást és mélytisztítást végzünk szőnyegeknek és kárpitoknak, speciális gépekkel és kíméletes tisztítószerekkel. Eltávolítjuk a beépült port, allergéneket és makacs foltokat, amelyeket a porszívó önmagában nem old meg. Szőnyege nemcsak tisztább, de frissebb és puhább is lesz.</p>
+        </li>
+        <li class="service" data-reveal="rise">
+          <span class="service-icon"><i data-lucide="app-window" class="icon" aria-hidden="true"></i></span>
+          <h3>Ablaktisztítás</h3>
+          <p>Csíkmentes, ragyogóan tiszta ablakokat biztosítunk — belülről és kívülről egyaránt, a keretek és párkányok részletes átnézésével. Magasban lévő vagy nehezen elérhető ablakokhoz is megfelelő eszközökkel és tapasztalattal rendelkezünk. Több természetes fény, tisztább kilátás — apró változás, amit azonnal észrevesz.</p>
+        </li>
+    </ul>
   </div>
 </section>
 
 <!-- ===================== BEFORE / AFTER ===================== -->
-<section class="section-pad before-after" id="elotte-utana">
+<section class="section before-after" id="elotte-utana">
   <div class="container">
-    <div class="section-head center reveal in-view" style="margin-left:auto;margin-right:auto;">
-      <h2>Lássa a különbséget saját szemével</h2>
-      <p>Húzza el a csúszkát, és nézze meg, milyen átalakuláson megy át egy tér a mi kezünk nyomán.</p>
+    <div class="section-head">
+      <h2 data-reveal="heading">Lássa a különbséget saját szemével</h2>
+      <p data-reveal="rise">Húzza el a csúszkát, és nézze meg, milyen átalakuláson megy át egy tér a mi kezünk nyomán.</p>
     </div>
 
     <div
-      class="ba-slider reveal in-view"
+      class="ba-slider" data-reveal="fog"
       id="baSlider"
       role="group"
       aria-label="Előtte és utána kép összehasonlító csúszka"
@@ -277,265 +226,145 @@
   </div>
 </section>
 
-<!-- ===================== WHY CHOOSE US (consolidated trust + value props) ===================== -->
-<section class="section-pad excellence" id="rolunk">
+<!-- ===================== ABOUT ===================== -->
+<section class="section about" id="rolunk">
   <div class="container">
-    <div class="excellence-top">
-      <div class="excellence-content reveal in-view">
-        <h2>Elkötelezettek vagyunk a kiválóság iránt</h2>
-        <p class="excellence-text">A Fényes Takarításnál minden megbízást szakértelemmel, odafigyeléssel és a részletekre való precíz figyelemmel végzünk. Célunk, hogy Ön mindig hazatérhessen egy ragyogó, nyugodt otthonba.</p>
-
-        <div class="stat-grid">
-          <div class="stat-card reveal in-view">
-            <span class="stat-num"><span class="counter" data-target="1200">0</span>+</span>
-            <span class="stat-label">Elégedett ügyfél</span>
-          </div>
-          <div class="stat-card reveal reveal-delay-1 in-view">
-            <span class="stat-num"><span class="counter" data-target="2500">0</span>+</span>
-            <span class="stat-label">Befejezett projekt</span>
-          </div>
-        </div>
+    <div class="about-top">
+      <div class="about-copy">
+        <h2 data-reveal="heading">Elkötelezettek vagyunk a kiválóság iránt</h2>
+        <p data-reveal="rise">A Fényes Takarításnál minden megbízást szakértelemmel, odafigyeléssel és a részletekre való precíz figyelemmel végzünk. Célunk, hogy Ön mindig hazatérhessen egy ragyogó, nyugodt otthonba.</p>
+        <dl class="stats" data-reveal="rise">
+          <div class="stat"><dt>Elégedett ügyfél</dt><dd><span class="counter" data-target="1200">1200</span>+</dd></div>
+          <div class="stat"><dt>Befejezett projekt</dt><dd><span class="counter" data-target="2500">2500</span>+</dd></div>
+        </dl>
       </div>
-
-      <div class="excellence-visual reveal reveal-delay-2 in-view">
-        <div class="excellence-photo reveal-zoom in-view">
+      <div class="pane about-photo" data-reveal="fog">
+        <div class="pane-inner" data-parallax>
           <img src="images/pic1-800.webp" srcset="images/pic1-480.webp 480w, images/pic1-800.webp 800w, images/pic1-1200.webp 1200w" sizes="(max-width: 900px) min(440px, calc(100vw - 48px)), 590px" alt="Professzionális takarítási szolgáltatás" width="800" height="696" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
-
-    <div class="value-grid">
-      <div class="value-card reveal in-view">
-        <span class="value-icon"><i data-lucide="user-check" class="icon"></i></span>
+    <ul class="values">
+      <li class="value" data-reveal="rise">
+        <i data-lucide="user-check" class="icon" aria-hidden="true"></i>
         <h3>Képzett és átvilágított csapat</h3>
         <p>Minden munkatársunk gondos kiválasztáson és háttérellenőrzésen esik át, mielőtt otthonába lépne.</p>
-      </div>
-      <div class="value-card reveal reveal-delay-1 in-view">
-        <span class="value-icon"><i data-lucide="leaf" class="icon"></i></span>
+      </li>
+      <li class="value" data-reveal="rise">
+        <i data-lucide="leaf" class="icon" aria-hidden="true"></i>
         <h3>Környezetbarát tisztítószerek</h3>
         <p>Gyermekekre és háziállatokra is biztonságos, természetes alapú szereket használunk.</p>
-      </div>
-      <div class="value-card reveal reveal-delay-2 in-view">
-        <span class="value-icon"><i data-lucide="badge-check" class="icon"></i></span>
+      </li>
+      <li class="value" data-reveal="rise">
+        <i data-lucide="badge-check" class="icon" aria-hidden="true"></i>
         <h3>100%-os elégedettségi garancia</h3>
         <p>Ha bármivel nem elégedett, ingyenesen újra elvégezzük a munkát.</p>
-      </div>
-      <div class="value-card reveal reveal-delay-3 in-view">
-        <span class="value-icon"><i data-lucide="calendar-clock" class="icon"></i></span>
+      </li>
+      <li class="value" data-reveal="rise">
+        <i data-lucide="calendar-clock" class="icon" aria-hidden="true"></i>
         <h3>Rugalmas, igény szerinti időbeosztás</h3>
         <p>Egyszeri, heti vagy havi takarítás — Ön dönti el, mikor és milyen gyakran.</p>
-      </div>
-    </div>
+      </li>
+    </ul>
   </div>
 </section>
 
 <!-- ===================== HOW IT WORKS ===================== -->
-<section class="section-pad">
+<section class="section steps" id="lepesek">
   <div class="container">
-    <div class="sticky-split" id="processSticky">
-      <div class="sticky-panel">
-        <div class="sticky-panel-inner">
-          <span class="sticky-bg-num" aria-hidden="true">01</span>
-          <div class="sticky-panel-intro">
-            <h2>Egyszerű lépések<br>a tiszta otthonhoz</h2>
-            <p>Kérjen ajánlatot néhány perc alatt —<br>mi elvégezzük a nehezét.</p>
-          </div>
-          <div class="process-fade">
-            <span class="sticky-badge"><i data-lucide="clipboard-list" class="icon icon--lg"></i></span>
-            <span class="sticky-num">01</span>
-            <h3 class="sticky-title">Kérjen ajánlatot online</h3>
-          </div>
-        </div>
-      </div>
-
-      <div class="sticky-rows">
-        <div class="process-row">
-          <div class="sticky-row process-row-card is-active" data-icon="clipboard-list" data-num="01" data-title="Kérjen ajánlatot online" aria-label="1. lépés: Kérjen ajánlatot online">
-            <span class="process-row-num" aria-hidden="true">01</span>
-            <span class="sticky-row-icon"><i data-lucide="clipboard-list" class="icon"></i></span>
-            <p>Töltse ki az ajánlatkérő űrlapot, és hamarosan felvesszük Önnel a kapcsolatot. Válassza ki a kívánt szolgáltatást, és írja le, miben segíthetünk — az időpontot és a részleteket közösen egyeztetjük, így előre tudja, mire számíthat.</p>
-          </div>
-        </div>
-
-        <div class="process-row">
-          <div class="sticky-row process-row-card" data-icon="sparkles" data-num="02" data-title="Mi takarítunk" aria-label="2. lépés: Mi takarítunk">
-            <span class="process-row-num" aria-hidden="true">02</span>
-            <span class="sticky-row-icon"><i data-lucide="sparkles" class="icon"></i></span>
-            <p>Képzett és átvilágított szakembereink pontosan a megbeszélt időpontban érkeznek, minden szükséges eszközzel és tisztítószerrel felszerelve. Alaposan, részletekre figyelve dolgoznak, a bejárattól a legapróbb zugokig. Munka közben nem kell otthon lennie — mindent a megszokott rend szerint kezelünk.</p>
-          </div>
-        </div>
-
-        <div class="process-row">
-          <div class="sticky-row process-row-card" data-icon="sofa" data-num="03" data-title="Ön pihen" aria-label="3. lépés: Ön pihen">
-            <span class="process-row-num" aria-hidden="true">03</span>
-            <span class="sticky-row-icon"><i data-lucide="sofa" class="icon"></i></span>
-            <p>Amíg mi dolgozunk, Ön végre hátradőlhet, és azt csinálhatja, amit igazán szeret. Nincs több stresszes takarítás a hétvégén vagy munka után — a makulátlan otthon élménye várja, amikor hazaér. Minden a helyén van, minden ragyog, pontosan úgy, ahogy elképzelte.</p>
-          </div>
-        </div>
-
-        <div class="process-row">
-          <div class="sticky-row process-row-card" data-icon="repeat" data-num="04" data-title="Ismételje" aria-label="4. lépés: Ismételje">
-            <span class="process-row-num" aria-hidden="true">04</span>
-            <span class="sticky-row-icon"><i data-lucide="repeat" class="icon"></i></span>
-            <p>Állítsa be rendszeres takarítási rendjét — heti, kétheti vagy havi gyakorisággal — az Ön életritmusához igazítva. Egyszeri egyeztetés után a takarítás rendszeresen ismétlődik, nem kell újra és újra ajánlatot kérnie. Így otthona mindig ugyanolyan tiszta marad, mint az első alkalommal.</p>
-          </div>
-        </div>
-      </div>
+    <div class="section-head">
+      <h2 data-reveal="heading">Egyszerű lépések<br>a tiszta otthonhoz</h2>
+      <p data-reveal="rise">Kérjen ajánlatot néhány perc alatt —<br>mi elvégezzük a nehezét.</p>
     </div>
+    <ol class="step-list" data-reveal="line">
+      <li class="step" data-reveal="rise">
+        <span class="step-num">1</span>
+        <span class="step-icon"><i data-lucide="clipboard-list" class="icon" aria-hidden="true"></i></span>
+        <h3>Kérjen ajánlatot online</h3>
+        <p>Töltse ki az ajánlatkérő űrlapot, és hamarosan felvesszük Önnel a kapcsolatot. Válassza ki a kívánt szolgáltatást, és írja le, miben segíthetünk — az időpontot és a részleteket közösen egyeztetjük, így előre tudja, mire számíthat.</p>
+      </li>
+      <li class="step" data-reveal="rise">
+        <span class="step-num">2</span>
+        <span class="step-icon"><i data-lucide="sparkles" class="icon" aria-hidden="true"></i></span>
+        <h3>Mi takarítunk</h3>
+        <p>Képzett és átvilágított szakembereink pontosan a megbeszélt időpontban érkeznek, minden szükséges eszközzel és tisztítószerrel felszerelve. Alaposan, részletekre figyelve dolgoznak, a bejárattól a legapróbb zugokig. Munka közben nem kell otthon lennie — mindent a megszokott rend szerint kezelünk.</p>
+      </li>
+      <li class="step" data-reveal="rise">
+        <span class="step-num">3</span>
+        <span class="step-icon"><i data-lucide="sofa" class="icon" aria-hidden="true"></i></span>
+        <h3>Ön pihen</h3>
+        <p>Amíg mi dolgozunk, Ön végre hátradőlhet, és azt csinálhatja, amit igazán szeret. Nincs több stresszes takarítás a hétvégén vagy munka után — a makulátlan otthon élménye várja, amikor hazaér. Minden a helyén van, minden ragyog, pontosan úgy, ahogy elképzelte.</p>
+      </li>
+      <li class="step" data-reveal="rise">
+        <span class="step-num">4</span>
+        <span class="step-icon"><i data-lucide="repeat" class="icon" aria-hidden="true"></i></span>
+        <h3>Ismételje</h3>
+        <p>Állítsa be rendszeres takarítási rendjét — heti, kétheti vagy havi gyakorisággal — az Ön életritmusához igazítva. Egyszeri egyeztetés után a takarítás rendszeresen ismétlődik, nem kell újra és újra ajánlatot kérnie. Így otthona mindig ugyanolyan tiszta marad, mint az első alkalommal.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- ===================== TESTIMONIALS ===================== -->
-<section class="section-pad testimonials" id="velemenyek">
-  <div class="container">
-    <div class="section-head center reveal in-view" style="margin-left:auto;margin-right:auto;">
-      <h2>Mit mondanak ügyfeleink?</h2>
-    </div>
-
-    <div class="t-slider-wrap reveal in-view">
-      <div class="t-track" id="tTrack">
-        <div class="t-card reveal in-view">
-          <div class="t-stars">
-            <span class="t-stars-icons" role="img" aria-label="5 csillagos értékelés">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-            </span>
+<!-- ===================== REVIEWS ===================== -->
+<section class="section reviews" id="velemenyek">
+  <div class="container reviews-head">
+    <h2 data-reveal="heading">Mit mondanak ügyfeleink?</h2>
+    <button type="button" class="marquee-toggle" id="marqueeToggle" hidden>
+      <i data-lucide="pause" class="icon icon-pause" aria-hidden="true"></i><i data-lucide="play" class="icon icon-play" aria-hidden="true"></i><span>Megállítás</span>
+    </button>
+  </div>
+  <div class="marquee" id="marquee">
+    <div class="marquee-track">
+      <ul class="marquee-set">
+        <li class="review">
+          <span class="review-stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i></span>
+          <p>„Hihetetlen alapos munkát végeztek! Az egész lakás ragyogott, amikor hazaértem. Végre találtam egy céget, akikben tényleg megbízhatok.”</p>
+          <div class="review-person">
+            <img src="images/testimonial-1-144.webp" alt="" width="144" height="216" loading="lazy" decoding="async">
+            <span><strong>Nagy Éva</strong><span>Háztulajdonos, Budapest</span></span>
           </div>
-          <div class="t-quote-wrap">
-            <p class="t-quote">„Hihetetlen alapos munkát végeztek! Az egész lakás ragyogott, amikor hazaértem. Végre találtam egy céget, akikben tényleg megbízhatok.”</p>
+        </li>
+        <li class="review">
+          <span class="review-stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i></span>
+          <p>„Az irodánk azóta minden nap makulátlan. Gyors, profi és rugalmas csapat — pontosan azt kaptuk, amit ígértek, sőt még többet is.”</p>
+          <div class="review-person">
+            <img src="images/testimonial-2-144.webp" alt="" width="144" height="96" loading="lazy" decoding="async">
+            <span><strong>Kovács Péter</strong><span>Irodavezető, XIII. kerület</span></span>
           </div>
-          <div class="t-person">
-            <img src="images/testimonial-1-144.webp" alt="Nagy Éva" width="144" height="216" loading="lazy" decoding="async">
-            <span>
-              <strong>Nagy Éva</strong>
-              <span>Háztulajdonos, Budapest</span>
-            </span>
+        </li>
+        <li class="review">
+          <span class="review-stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i></span>
+          <p>„Két gyermekes anyukaként nincs időm mindenre. A Fényes csapata levette a vállamról a takarítás terhét — barátságosak és nagyon precízek.”</p>
+          <div class="review-person">
+            <img src="images/testimonial-3-144.webp" alt="" width="144" height="181" loading="lazy" decoding="async">
+            <span><strong>Tóth Anna</strong><span>Édesanya, Budaörs</span></span>
           </div>
-        </div>
-
-        <div class="t-card reveal reveal-delay-2 in-view">
-          <div class="t-stars">
-            <span class="t-stars-icons" role="img" aria-label="5 csillagos értékelés">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-            </span>
+        </li>
+        <li class="review">
+          <span class="review-stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i></span>
+          <p>„Kis boltom van, és soha nincs időm a takarításra gondolni. A Fényes csapata heti rendszerességgel jön, mindig pontosan és alaposan — végre nem kell ezen stresszelnem.”</p>
+          <div class="review-person">
+            <img src="images/testimonial-4-144.webp" alt="" width="144" height="144" loading="lazy" decoding="async">
+            <span><strong>Kiss Zsófia</strong><span>Boltvezető, Zugló</span></span>
           </div>
-          <div class="t-quote-wrap">
-            <p class="t-quote">„Az irodánk azóta minden nap makulátlan. Gyors, profi és rugalmas csapat — pontosan azt kaptuk, amit ígértek, sőt még többet is.”</p>
+        </li>
+        <li class="review">
+          <span class="review-stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i></span>
+          <p>„Nyugdíjasként fontos, hogy megbízzak abban, aki bejön hozzám. Udvariasak, türelmesek, és minden sarkot alaposan kitakarítanak. Csak ajánlani tudom őket.”</p>
+          <div class="review-person">
+            <img src="images/testimonial-5-144.webp" alt="" width="144" height="144" loading="lazy" decoding="async">
+            <span><strong>Szabó István</strong><span>Nyugdíjas, II. kerület</span></span>
           </div>
-          <div class="t-person">
-            <img src="images/testimonial-2-144.webp" alt="Kovács Péter" width="144" height="96" loading="lazy" decoding="async">
-            <span>
-              <strong>Kovács Péter</strong>
-              <span>Irodavezető, XIII. kerület</span>
-            </span>
+        </li>
+        <li class="review">
+          <span class="review-stars" role="img" aria-label="5 csillagos értékelés"><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i><i data-lucide="star" class="icon star" aria-hidden="true"></i></span>
+          <p>„Vállalkozóként szinte soha nem vagyok otthon. Gyorsan küldtek ajánlatot, és kulcsátvétellel is megoldják — hazaérve mindig makulátlan a lakás. Rengeteg időt spórolok velük.”</p>
+          <div class="review-person">
+            <img src="images/testimonial-6-144.webp" alt="" width="144" height="144" loading="lazy" decoding="async">
+            <span><strong>Horváth Bence</strong><span>Vállalkozó, elfoglalt szakember</span></span>
           </div>
-        </div>
-
-        <div class="t-card reveal reveal-delay-4 in-view">
-          <div class="t-stars">
-            <span class="t-stars-icons" role="img" aria-label="5 csillagos értékelés">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-            </span>
-          </div>
-          <div class="t-quote-wrap">
-            <p class="t-quote">„Két gyermekes anyukaként nincs időm mindenre. A Fényes csapata levette a vállamról a takarítás terhét — barátságosak és nagyon precízek.”</p>
-          </div>
-          <div class="t-person">
-            <img src="images/testimonial-3-144.webp" alt="Tóth Anna" width="144" height="181" loading="lazy" decoding="async">
-            <span>
-              <strong>Tóth Anna</strong>
-              <span>Édesanya, Budaörs</span>
-            </span>
-          </div>
-        </div>
-
-        <div class="t-card reveal reveal-delay-1 in-view">
-          <div class="t-stars">
-            <span class="t-stars-icons" role="img" aria-label="5 csillagos értékelés">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-            </span>
-          </div>
-          <div class="t-quote-wrap">
-            <p class="t-quote">„Kis boltom van, és soha nincs időm a takarításra gondolni. A Fényes csapata heti rendszerességgel jön, mindig pontosan és alaposan — végre nem kell ezen stresszelnem.”</p>
-          </div>
-          <div class="t-person">
-            <img src="images/testimonial-4-144.webp" alt="Kiss Zsófia" width="144" height="144" loading="lazy" decoding="async">
-            <span>
-              <strong>Kiss Zsófia</strong>
-              <span>Boltvezető, Zugló</span>
-            </span>
-          </div>
-        </div>
-
-        <div class="t-card reveal reveal-delay-3 in-view">
-          <div class="t-stars">
-            <span class="t-stars-icons" role="img" aria-label="5 csillagos értékelés">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-            </span>
-          </div>
-          <div class="t-quote-wrap">
-            <p class="t-quote">„Nyugdíjasként fontos, hogy megbízzak abban, aki bejön hozzám. Udvariasak, türelmesek, és minden sarkot alaposan kitakarítanak. Csak ajánlani tudom őket.”</p>
-          </div>
-          <div class="t-person">
-            <img src="images/testimonial-5-144.webp" alt="Szabó István" width="144" height="144" loading="lazy" decoding="async">
-            <span>
-              <strong>Szabó István</strong>
-              <span>Nyugdíjas, II. kerület</span>
-            </span>
-          </div>
-        </div>
-
-        <div class="t-card reveal reveal-delay-5 in-view">
-          <div class="t-stars">
-            <span class="t-stars-icons" role="img" aria-label="5 csillagos értékelés">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-            </span>
-          </div>
-          <div class="t-quote-wrap">
-            <p class="t-quote">„Vállalkozóként szinte soha nem vagyok otthon. Gyorsan küldtek ajánlatot, és kulcsátvétellel is megoldják — hazaérve mindig makulátlan a lakás. Rengeteg időt spórolok velük.”</p>
-          </div>
-          <div class="t-person">
-            <img src="images/testimonial-6-144.webp" alt="Horváth Bence" width="144" height="144" loading="lazy" decoding="async">
-            <span>
-              <strong>Horváth Bence</strong>
-              <span>Vállalkozó, elfoglalt szakember</span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div class="t-controls">
-        <button class="icon-btn" id="tPrev" aria-label="Előző vélemény">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <div class="t-dots" id="tDots"></div>
-        <button class="icon-btn" id="tNext" aria-label="Következő vélemény">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
@@ -543,20 +372,15 @@
 <!-- ===================== CTA BANNER ===================== -->
 <section class="cta-banner-section">
   <div class="container">
-    <div class="cta-banner reveal in-view">
-      <div class="hero-blob cta-blob cta-blob--1" aria-hidden="true"></div>
-      <div class="hero-blob cta-blob cta-blob--2" aria-hidden="true"></div>
-      <div class="hero-blob cta-blob cta-blob--3" aria-hidden="true"></div>
-      <div class="hero-blob cta-blob cta-blob--4" aria-hidden="true"></div>
-      <div class="hero-blob cta-blob cta-blob--5" aria-hidden="true"></div>
+    <div class="cta-banner" data-reveal="fog">
       <div>
-        <h2>Készen áll a makulátlan térre?</h2>
+        <h2 data-reveal="heading">Készen áll a makulátlan térre?</h2>
         <p>Kérjen ajánlatot még ma, és tapasztalja meg a különbséget első kézből.</p>
       </div>
       <div class="cta-actions">
         <a href="#arajanlat" class="btn btn-primary">Árajánlatot kérek</a>
         <a href="tel:+36300000000" class="btn btn-outline-light">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <i data-lucide="phone-call" class="icon" aria-hidden="true"></i>
           Hívjon most
         </a>
       </div>
@@ -565,73 +389,76 @@
 </section>
 
 <!-- ===================== TEAM ===================== -->
-<section class="section-pad" id="csapat" style="background:var(--color-bg-soft);">
+<section class="section team" id="csapat">
   <div class="container">
-    <div class="team-top">
-      <div class="section-head reveal in-view">
-        <h2>Profi. Barátságos. Megbízható.</h2>
-        <p>Ismerje meg azt a tapasztalt csapatot, akikre nyugodt szívvel bízhatja otthona vagy irodája tisztasága megszervezésében.</p>
-      </div>
+    <div class="section-head">
+      <h2 data-reveal="heading">Profi. Barátságos. Megbízható.</h2>
+      <p data-reveal="rise">Ismerje meg azt a tapasztalt csapatot, akikre nyugodt szívvel bízhatja otthona vagy irodája tisztasága megszervezésében.</p>
     </div>
 
     <div class="team-grid">
-      <div class="team-card reveal in-view">
-        <div class="team-photo reveal-zoom in-view">
-          <img src="images/team1-900.webp" srcset="images/team1-600.webp 600w, images/team1-900.webp 900w, images/team1-1200.webp 1200w" sizes="(max-width: 640px) 480px, 570px" alt="Szabó Mária — Takarítási szakértő" width="900" height="1205" loading="lazy" decoding="async">
-          <div class="team-social">
-            <button type="button" class="social-demo" aria-label="Facebook profil (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></button>
-            <button type="button" class="social-demo" aria-label="Instagram profil (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></button>
-            <button type="button" class="social-demo" aria-label="LinkedIn profil (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.25h4.5V23H.24V8.25zM8.24 8.25h4.31v2.01h.06c.6-1.13 2.07-2.33 4.26-2.33 4.55 0 5.39 3 5.39 6.9V23h-4.5v-6.36c0-1.52-.03-3.47-2.11-3.47-2.12 0-2.44 1.65-2.44 3.36V23h-4.5V8.25z"/></svg></button>
+      <div class="team-card" data-reveal="rise">
+        <div class="pane team-photo" data-reveal="fog">
+          <div class="pane-inner" data-parallax>
+            <img src="images/team1-900.webp" srcset="images/team1-600.webp 600w, images/team1-900.webp 900w, images/team1-1200.webp 1200w" sizes="(max-width: 640px) 480px, 570px" alt="Szabó Mária — Takarítási szakértő" width="900" height="1205" loading="lazy" decoding="async">
           </div>
         </div>
         <h3>Szabó Mária</h3>
-        <span>Takarítási szakértő</span>
-      </div>
-
-      <div class="team-card reveal reveal-delay-1 in-view">
-        <div class="team-photo reveal-zoom in-view">
-          <img src="images/team2-640.webp" srcset="images/team2-400.webp 400w, images/team2-640.webp 640w, images/team2-928.webp 928w" sizes="(max-width: 640px) 320px, 380px" alt="Kiss Nóra — Csapatvezető" width="640" height="794" loading="lazy" decoding="async">
-          <div class="team-social">
+        <span class="team-role">Takarítási szakértő</span>
+        <div class="team-social">
             <button type="button" class="social-demo" aria-label="Facebook profil (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></button>
             <button type="button" class="social-demo" aria-label="Instagram profil (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></button>
             <button type="button" class="social-demo" aria-label="LinkedIn profil (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.25h4.5V23H.24V8.25zM8.24 8.25h4.31v2.01h.06c.6-1.13 2.07-2.33 4.26-2.33 4.55 0 5.39 3 5.39 6.9V23h-4.5v-6.36c0-1.52-.03-3.47-2.11-3.47-2.12 0-2.44 1.65-2.44 3.36V23h-4.5V8.25z"/></svg></button>
+        </div>
+      </div>
+
+      <div class="team-card" data-reveal="rise">
+        <div class="pane team-photo" data-reveal="fog">
+          <div class="pane-inner" data-parallax>
+            <img src="images/team2-640.webp" srcset="images/team2-400.webp 400w, images/team2-640.webp 640w, images/team2-928.webp 928w" sizes="(max-width: 640px) 320px, 380px" alt="Kiss Nóra — Csapatvezető" width="640" height="794" loading="lazy" decoding="async">
           </div>
         </div>
         <h3>Kiss Nóra</h3>
-        <span>Csapatvezető</span>
-      </div>
-
-      <div class="team-card reveal reveal-delay-2 in-view">
-        <div class="team-photo reveal-zoom in-view">
-          <img src="images/team3-640.webp" srcset="images/team3-400.webp 400w, images/team3-640.webp 640w, images/team3-928.webp 928w" sizes="(max-width: 640px) 320px, 380px" alt="Varga Tamás — Ügyfélkapcsolat" width="640" height="794" loading="lazy" decoding="async">
-          <div class="team-social">
+        <span class="team-role">Csapatvezető</span>
+        <div class="team-social">
             <button type="button" class="social-demo" aria-label="Facebook profil (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></button>
             <button type="button" class="social-demo" aria-label="Instagram profil (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></button>
             <button type="button" class="social-demo" aria-label="LinkedIn profil (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.25h4.5V23H.24V8.25zM8.24 8.25h4.31v2.01h.06c.6-1.13 2.07-2.33 4.26-2.33 4.55 0 5.39 3 5.39 6.9V23h-4.5v-6.36c0-1.52-.03-3.47-2.11-3.47-2.12 0-2.44 1.65-2.44 3.36V23h-4.5V8.25z"/></svg></button>
+        </div>
+      </div>
+
+      <div class="team-card" data-reveal="rise">
+        <div class="pane team-photo" data-reveal="fog">
+          <div class="pane-inner" data-parallax>
+            <img src="images/team3-640.webp" srcset="images/team3-400.webp 400w, images/team3-640.webp 640w, images/team3-928.webp 928w" sizes="(max-width: 640px) 320px, 380px" alt="Varga Tamás — Ügyfélkapcsolat" width="640" height="794" loading="lazy" decoding="async">
           </div>
         </div>
         <h3>Varga Tamás</h3>
-        <span>Ügyfélkapcsolat</span>
+        <span class="team-role">Ügyfélkapcsolat</span>
+        <div class="team-social">
+            <button type="button" class="social-demo" aria-label="Facebook profil (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></button>
+            <button type="button" class="social-demo" aria-label="Instagram profil (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></button>
+            <button type="button" class="social-demo" aria-label="LinkedIn profil (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.25h4.5V23H.24V8.25zM8.24 8.25h4.31v2.01h.06c.6-1.13 2.07-2.33 4.26-2.33 4.55 0 5.39 3 5.39 6.9V23h-4.5v-6.36c0-1.52-.03-3.47-2.11-3.47-2.12 0-2.44 1.65-2.44 3.36V23h-4.5V8.25z"/></svg></button>
+        </div>
       </div>
     </div>
 
-    <div class="team-cta reveal in-view">
+    <div class="team-cta" data-reveal="rise">
       <a href="#arajanlat" class="btn btn-outline">Ajánlatot kérek</a>
     </div>
   </div>
 </section>
 
 <!-- ===================== DEMO QUOTE FORM ===================== -->
-<section class="section-pad quote" id="arajanlat">
-  <div class="quote-blob" aria-hidden="true"></div>
-  <div class="container quote-grid">
-    <div class="quote-intro reveal reveal--left in-view">
-      <span class="eyebrow">Ajánlatkérés</span>
-      <h2>Kérjen ingyenes árajánlatot</h2>
+<section class="section quote" id="arajanlat">
+    <div class="container quote-grid">
+    <div class="quote-intro" data-reveal="rise">
+      <span class="quote-label">Ajánlatkérés</span>
+      <h2 data-reveal="heading">Kérjen ingyenes árajánlatot</h2>
       <p>Töltse ki az űrlapot, és 24 órán belül felvesszük Önnel a kapcsolatot.</p>
     </div>
 
-    <div class="quote-card reveal reveal--right in-view" id="quoteCard">
+    <div class="quote-card" data-reveal="rise" id="quoteCard">
       <form class="quote-form" id="quoteForm" method="dialog">
           <div class="field">
             <label for="qName">Név</label>
@@ -676,7 +503,7 @@
       </div>
     </div>
 
-    <div class="quote-extra reveal reveal--left reveal-delay-1 in-view">
+    <div class="quote-extra" data-reveal="rise">
       <ul class="quote-benefits">
         <li><span class="quote-benefit-icon"><i data-lucide="search-check" class="icon icon--sm" aria-hidden="true"></i></span>Ingyenes felmérés</li>
         <li><span class="quote-benefit-icon"><i data-lucide="calendar-range" class="icon icon--sm" aria-hidden="true"></i></span>Rugalmas időpontok</li>
@@ -696,9 +523,9 @@
 <!-- ===================== FOOTER (incl. newsletter CTA) ===================== -->
 <footer class="footer" id="kapcsolat">
   <div class="container">
-    <div class="newsletter-box reveal in-view">
+    <div class="newsletter-box" data-reveal="rise">
       <div>
-        <h2>Ne maradjon le exkluzív ajánlatainkról</h2>
+        <h2 data-reveal="heading">Ne maradjon le exkluzív ajánlatainkról</h2>
         <p>Iratkozzon fel hírlevelünkre, és értesüljön elsőként akcióinkról, kedvezményeinkről és hasznos takarítási tippjeinkről.</p>
       </div>
       <div>
@@ -713,7 +540,7 @@
     <div class="footer-grid">
       <div class="footer-about">
         <a href="#top" class="logo">
-          <img src="images/logo-light-170.webp" srcset="images/logo-light-170.webp 1x, images/logo-light-340.webp 2x" alt="Fényes Takarítási Szerviz" class="logo-img" width="170" height="105" loading="lazy" decoding="async">
+          <img src="images/logo-light-170.webp?v=2" srcset="images/logo-light-170.webp?v=2 1x, images/logo-light-340.webp?v=2 2x" alt="Fényes Takarítási Szerviz" class="logo-img" width="170" height="105" loading="lazy" decoding="async">
         </a>
         <p>Megbízható és környezetbarát takarítási szolgáltatások magánszemélyek és vállalkozások számára.</p>
         <div class="footer-social">
@@ -750,19 +577,19 @@
         <h3>Kapcsolat</h3>
         <ul class="footer-contact">
           <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <i data-lucide="map-pin" class="icon" aria-hidden="true"></i>
             <span>Minta utca 1., 1000 Budapest (fiktív)</span>
           </li>
           <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <i data-lucide="phone" class="icon" aria-hidden="true"></i>
             <a href="tel:+36300000000">+36 30 000 0000</a>
           </li>
           <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg>
+            <i data-lucide="mail" class="icon" aria-hidden="true"></i>
             <a href="mailto:info@example.com">info@example.com</a>
           </li>
           <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <i data-lucide="clock" class="icon" aria-hidden="true"></i>
             <span>H–P: 8:00–18:00<br>Szo: 9:00–14:00</span>
           </li>
         </ul>
@@ -778,10 +605,11 @@
 </footer>
 
 <button class="back-to-top" id="backToTop" aria-label="Vissza a tetejére">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  <i data-lucide="arrow-up" class="icon" aria-hidden="true"></i>
 </button>
 
 <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
-<script src="js/script.js?v=9"></script>
+<script src="js/script.js?v=10"></script>
+<script src="js/motion.js?v=2" defer></script>
 </body>
 </html>
