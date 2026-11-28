@@ -502,15 +502,16 @@ html.motion .step.is-lit p { transition-delay: calc(var(--d, 0s) + var(--stagger
 .quote-label { display: block; margin-bottom: var(--sp-3); font-size: 15px; font-weight: 600; color: var(--water); }
 .quote-intro p { margin-top: var(--sp-4); font-size: 18px; }
 .quote-extra { grid-area: extra; }
-.quote-benefits { display: flex; flex-direction: column; gap: var(--sp-4); }
-.quote-benefits li { display: flex; align-items: center; gap: var(--sp-4); font-weight: 600; color: var(--ink); }
-.quote-benefit-icon { width: 44px; height: 44px; display: inline-grid; place-items: center; flex-shrink: 0; background: var(--water); color: #fff; border-radius: 50%; }
-.quote-contact { margin-top: var(--sp-6); padding: var(--sp-4) var(--sp-5); background: var(--ink); color: var(--glint); box-shadow: var(--shadow-pane); }
+.quote-benefits { display: flex; flex-direction: column; gap: var(--sp-2); }
+.quote-benefits li { display: flex; align-items: center; gap: var(--sp-3); font-weight: 600; color: var(--ink); }
+.quote-benefit-icon .icon { width: 16px; height: 16px; }
+.quote-benefit-icon { width: 32px; height: 32px; display: inline-grid; place-items: center; flex-shrink: 0; background: var(--water); color: #fff; border-radius: 50%; }
+.quote-contact { margin-top: var(--sp-5); padding: var(--sp-3) var(--sp-5); background: var(--ink); color: var(--glint); box-shadow: var(--shadow-pane); }
 .quote-contact li { display: flex; align-items: center; gap: var(--sp-4); min-height: 44px; font-size: 15px; }
 .quote-contact a { display: inline-flex; align-items: center; min-height: 44px; }
 .quote-contact a:hover { color: #fff; }
 .quote-contact :focus-visible { outline-color: var(--glint); }
-.quote-card { grid-area: card; align-self: start; display: flex; flex-direction: column; padding: 40px; background: #fff; box-shadow: var(--shadow-pane); border-top: 4px solid var(--water); }
+.quote-card { grid-area: card; display: flex; flex-direction: column; padding: 40px; background: #fff; box-shadow: var(--shadow-pane); border-top: 4px solid var(--water); }
 .quote-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field--wide { grid-column: 1 / -1; }
@@ -523,15 +524,23 @@ html.motion .step.is-lit p { transition-delay: calc(var(--d, 0s) + var(--stagger
 .select-wrap .icon { position: absolute; top: 50%; right: 14px; translate: 0 -50%; pointer-events: none; }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid transparent; border-color: var(--water); background: #fff; box-shadow: 0 0 0 3px rgba(11, 110, 138, 0.35); }
 .field :user-invalid { border-color: #B42318; }
-.quote-submit { justify-self: end; }
-.quote-note { margin-top: calc(var(--sp-2) * -1); font-size: 13.5px; text-align: right; }
+.quote-submit { justify-self: center; }
+.quote-note { margin-top: calc(var(--sp-2) * -1); font-size: 13.5px; text-align: center; }
 .quote-success { text-align: center; }
 .quote-success:focus { outline: none; }
 .quote-card.is-sent { justify-content: center; align-items: center; }
 .quote-success-icon { width: 72px; height: 72px; display: inline-grid; place-items: center; margin-bottom: var(--sp-5); background: var(--water); color: #fff; border-radius: 50%; }
 .quote-success p { max-width: 360px; font-family: var(--font-display); font-size: 24px; line-height: 1.35; color: var(--ink); }
+/* desktop: both columns end on the same line. The card sets or fills the
+   height; the message field takes up any difference. */
+@media (min-width: 901px) {
+  .quote-extra { align-self: end; }
+  .quote-form { flex: 1; grid-template-rows: auto auto 1fr auto auto; }
+  .quote-form .field.field--wide { min-height: 0; }
+  .quote-form textarea { flex: 1; min-height: 96px; }
+}
 @media (max-width: 900px) { .quote-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'card' 'extra'; grid-template-rows: none; } }
-@media (max-width: 640px) { .quote-card { padding: var(--sp-5) 20px; } .quote-form { grid-template-columns: 1fr; } .quote-submit { justify-self: stretch; } .quote-note { text-align: center; } }
+@media (max-width: 640px) { .quote-card { padding: var(--sp-5) 20px; } .quote-form { grid-template-columns: 1fr; } .quote-submit { justify-self: stretch; } }
 
 /* ==========================================================================
    Footer
