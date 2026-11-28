@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=47">
+<link rel="stylesheet" href="css/style.css?v=48">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');</script>
 </head>
 <body>
@@ -497,6 +497,13 @@
             <label for="qMessage">Üzenet (nem kötelező)</label>
             <textarea id="qMessage" name="message" rows="4" placeholder="Írja le röviden, miben segíthetünk…"></textarea>
           </div>
+          <div class="field--wide">
+            <label class="consent">
+              <input type="checkbox" id="qConsent" name="consent" required>
+              <span>Elfogadom az adatkezelési tájékoztatót.</span>
+            </label>
+            <p class="consent-error" id="consentError" role="alert" hidden>Kérjük, fogadja el az adatkezelési tájékoztatót.</p>
+          </div>
           <button type="submit" class="btn btn-primary quote-submit field--wide">Árajánlatot kérek <i data-lucide="arrow-right" class="icon icon--sm" aria-hidden="true"></i></button>
           <p class="quote-note field--wide">Demó űrlap — az adatok nem kerülnek elküldésre.</p>
       </form>
@@ -612,7 +619,7 @@
 </button>
 
 <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
-<script src="js/script.js?v=12"></script>
+<script src="js/script.js?v=13"></script>
 <script src="js/motion.js?v=2" defer></script>
 </body>
 </html>

@@ -264,6 +264,27 @@
 
   var quoteForm = document.getElementById('quoteForm');
   if (quoteForm) {
+    // consent: our own inline message instead of the browser bubble
+    var consent = document.getElementById('qConsent');
+    var consentError = document.getElementById('consentError');
+    var setConsentError = function (show) {
+      consentError.hidden = !show;
+      if (show) {
+        consent.setAttribute('aria-invalid', 'true');
+        consent.setAttribute('aria-describedby', 'consentError');
+      } else {
+        consent.removeAttribute('aria-invalid');
+        consent.removeAttribute('aria-describedby');
+      }
+    };
+    consent.addEventListener('invalid', function (e) {
+      e.preventDefault();
+      setConsentError(true);
+      // if it is the only thing missing, take the visitor to it
+      if (!quoteForm.querySelector('input:not([type="checkbox"]):invalid, select:invalid')) consent.focus();
+    });
+    consent.addEventListener('change', function () { if (consent.checked) setConsentError(false); });
+
     quoteForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var card = document.getElementById('quoteCard');
