@@ -19,7 +19,6 @@ A weboldal egy modern, professzionális takarítási szolgáltató cég landing 
 - **Vélemények** – görgethető ügyfél-testimonial kártyák
 - **CTA banner** – gyors kapcsolatfelvételi felhívás
 - **Csapat** – munkatársak bemutatása fotókkal
-- **Partnerek** – márkalogók sáv
 - **Hírlevél feliratkozás**
 - **Lábléc** – elérhetőségek, gyors linkek, közösségi média
 

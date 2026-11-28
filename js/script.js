@@ -259,19 +259,23 @@
     newsletterForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var input = newsletterForm.querySelector('input');
-      var btn = newsletterForm.querySelector('button');
       if (!input.value) return;
-      btn.textContent = 'Sikeres Feliratkozás!';
-      newsletterForm.classList.add('success');
-      btn.disabled = true;
-      setTimeout(function () {
-        btn.textContent = 'Feliratkozás';
-        newsletterForm.classList.remove('success');
-        btn.disabled = false;
-        input.value = '';
-      }, 3200);
+      document.getElementById('newsletterNote').textContent = 'Köszönjük! Ez egy demó oldal, az adat nem kerül elküldésre.';
+      input.value = '';
     });
   }
+
+  /* ---------------------------------------------------------
+     Demo social buttons: pop only, nothing opens
+  --------------------------------------------------------- */
+  document.querySelectorAll('.social-demo').forEach(function (button) {
+    button.addEventListener('click', function () {
+      button.classList.remove('pop');
+      void button.offsetWidth;
+      button.classList.add('pop');
+    });
+    button.addEventListener('animationend', function () { button.classList.remove('pop'); });
+  });
 
   /* ---------------------------------------------------------
      Active nav link on scroll (scrollspy)
