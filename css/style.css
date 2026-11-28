@@ -387,20 +387,46 @@ html.motion .ha .rd-in { transform: translateY(18px); }
    Steps (a real sequence, so numbered)
    ========================================================================== */
 .steps { background: linear-gradient(180deg, var(--pane), var(--paper)); }
-.step-list { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5); }
-.step-list::before { content: ''; position: absolute; top: 27px; left: 0; right: 0; height: 2px; background: var(--water); transform-origin: left; }
+.steps-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-7); align-items: end; max-width: none; }
+.steps-head p { margin: 0 0 6px; }
+.step-list { --gap: var(--sp-6); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 .step { position: relative; }
-.step-num { position: relative; width: 56px; height: 56px; display: grid; place-items: center; font-family: var(--font-display); font-size: 28px; color: #fff; background: var(--water); border-radius: 50%; box-shadow: 0 0 0 10px var(--pane); }
-.step-icon { display: block; margin-top: var(--sp-6); color: var(--water); }
-.step-icon .icon { width: 28px; height: 28px; }
-.step h3 { margin-top: var(--sp-3); font-family: var(--font-display); font-weight: 300; font-size: 28px; }
-.step p { margin-top: var(--sp-3); font-size: 15px; }
+/* one segment per step, from its circle to the next, so the line stops at the last circle */
+.step:not(:last-child)::before { content: ''; position: absolute; top: 27px; left: 56px; width: calc(100% + var(--gap) - 56px); height: 2px; background: var(--water); transform-origin: left; }
+.step-num { position: relative; width: 56px; height: 56px; display: grid; place-items: center; font-family: var(--font-display); font-size: 28px; color: #fff; background: var(--water); border: 2px solid var(--water); border-radius: 50%; }
+.step h3 { margin-top: var(--sp-5); font-family: var(--font-display); font-weight: 300; font-size: 28px; }
+.step p { margin-top: var(--sp-3); max-width: 34ch; font-size: 15px; }
 @media (max-width: 900px) {
-  .step-list { grid-template-columns: minmax(0, 1fr); gap: var(--sp-7); }
-  .step-list::before { top: 0; bottom: 0; left: 27px; right: auto; width: 2px; height: auto; transform-origin: top; }
-  .step { padding-left: 80px; }
+  .steps-head { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .steps-head p { margin: 0; }
+  .step-list { --gap: var(--sp-7); grid-template-columns: minmax(0, 1fr); }
+  .step { min-height: 56px; padding-left: 80px; }
+  .step:not(:last-child)::before { top: 56px; left: 27px; width: 2px; height: calc(100% + var(--gap) - 56px); transform-origin: top; }
   .step-num { position: absolute; left: 0; top: 0; }
-  .step-icon { margin-top: 0; padding-top: var(--sp-3); }
+  .step h3 { margin: 0; padding-top: 12px; }
+  .step p { max-width: 46ch; }
+}
+
+/* motion: the line reaches a circle, the circle lights up, then its words rise.
+   Desktop: line follows the scroll (--p, set by script.js). Phones: timed. */
+html.motion .step-num { color: var(--water); background: #fff; border-color: var(--line); transition: background-color 0.35s var(--ease-wipe), border-color 0.35s; }
+html.motion .step-num span { opacity: 0; transform: scale(0.7); transition: opacity 0.4s var(--ease-in), transform 0.4s var(--ease-in); }
+html.motion .step-num::after { content: ''; position: absolute; inset: -14px; border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(circle, transparent 46%, rgba(11, 110, 138, 0.4) 52%, transparent 72%); }
+html.motion .step h3, html.motion .step p { opacity: 0; transform: translateY(20px); }
+html.motion .step.is-lit .step-num { color: #fff; background: var(--water); border-color: var(--water); transition-delay: var(--d, 0s); }
+html.motion .step.is-lit .step-num span { opacity: 1; transform: none; transition-delay: var(--d, 0s); }
+html.motion .step.is-lit .step-num::after { animation: step-glow var(--dur) var(--ease-in) var(--d, 0s) both; }
+html.motion .step.is-lit h3, html.motion .step.is-lit p { opacity: 1; transform: none; transition: opacity var(--dur) var(--ease-in), transform var(--dur) var(--ease-in); transition-delay: calc(var(--d, 0s) + var(--stagger)); }
+html.motion .step.is-lit p { transition-delay: calc(var(--d, 0s) + var(--stagger) * 2); }
+@keyframes step-glow { 0% { opacity: 0; transform: scale(0.7); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.45); } }
+@media (min-width: 901px) {
+  html.motion .step::before { transform: scaleX(clamp(0, calc(var(--p, 0) * 3 - var(--n, 0)), 1)); }
+  .step:nth-child(2) { --n: 1; }
+  .step:nth-child(3) { --n: 2; }
+}
+@media (max-width: 900px) {
+  html.motion .step::before { transform: scaleY(0); }
+  html.motion .step.is-drawn::before { transform: none; transition: transform 0.5s var(--ease-wipe); transition-delay: var(--line-d, 0s); }
 }
 
 /* ==========================================================================
@@ -638,12 +664,6 @@ html.motion [data-reveal="polish"].is-in .glint--3 { animation-delay: 1.95s; }
   html.motion [data-reveal="polish"].is-in .glint--1 { animation-delay: var(--dur); }
 }
 
-html.motion [data-reveal="line"]::before { transform: scaleX(0); }
-html.motion [data-reveal="line"].is-in::before { transform: none; transition: transform calc(var(--dur-wipe) * 1.4) var(--ease-wipe); }
-@media (max-width: 900px) {
-  html.motion [data-reveal="line"]::before { transform: scaleY(0); }
-  html.motion [data-reveal="line"].is-in::before { transform: none; }
-}
 
 html.lenis, html.lenis body { height: auto; }
 html.lenis { scroll-behavior: auto; }

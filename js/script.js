@@ -103,6 +103,70 @@
     motion = false;
   }
 
+  /* Steps timeline */
+  var stepList = document.getElementById('stepList');
+  if (stepList && motion) {
+    var steps = Array.prototype.slice.call(stepList.children);
+    var wide = window.matchMedia('(min-width: 901px)');
+    var queued = false;
+
+    // desktop: progress follows the scroll, so it also runs backwards
+    var drawSteps = function () {
+      queued = false;
+      if (!wide.matches) return;
+      var vh = window.innerHeight;
+      var p = Math.min(1, Math.max(0, (vh * 0.85 - stepList.getBoundingClientRect().top) / (vh * 0.45)));
+      stepList.style.setProperty('--p', p.toFixed(4));
+      steps.forEach(function (step, i) {
+        step.classList.toggle('is-lit', p > 0.01 && p >= i / (steps.length - 1) - 0.005);
+      });
+    };
+    document.addEventListener('scroll', function () {
+      if (!queued) { queued = true; requestAnimationFrame(drawSteps); }
+    }, { passive: true });
+    window.addEventListener('resize', drawSteps);
+
+    // phones: each step plays when it arrives; steps arriving together queue up
+    var stepIn = new IntersectionObserver(function (entries) {
+      if (wide.matches) return;
+      var order = 0;
+      entries.forEach(function (entry) {
+        var i = steps.indexOf(entry.target.parentElement);
+        var step = steps[i];
+        if (!entry.isIntersecting || step.classList.contains('is-lit')) return;
+        var wait = order++ * 0.6;
+        if (i > 0) {
+          steps[i - 1].style.setProperty('--line-d', wait + 's');
+          steps[i - 1].classList.add('is-drawn');
+          wait += 0.45;
+        }
+        step.style.setProperty('--d', wait + 's');
+        step.classList.add('is-lit');
+      });
+    }, { rootMargin: '0px 0px -18% 0px' });
+    // reset once the whole list is off screen, so it replays
+    new IntersectionObserver(function (entries) {
+      if (wide.matches || entries[0].isIntersecting) return;
+      steps.forEach(function (step) {
+        step.classList.remove('is-lit', 'is-drawn');
+        stepIn.unobserve(step.firstElementChild);
+        stepIn.observe(step.firstElementChild);
+      });
+    }).observe(stepList);
+
+    var resetSteps = function () {
+      steps.forEach(function (step) {
+        step.classList.remove('is-lit', 'is-drawn');
+        step.removeAttribute('style');
+        stepIn.unobserve(step.firstElementChild);
+        stepIn.observe(step.firstElementChild);
+      });
+      drawSteps();
+    };
+    wide.addEventListener('change', resetSteps);
+    resetSteps();
+  }
+
   /* Counters run once; without motion they show the final value */
   var counters = document.querySelectorAll('.counter');
   if (motion) {
