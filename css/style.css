@@ -1221,6 +1221,7 @@ section { position: relative; }
   max-width: none;
   height: 100%;
   object-fit: cover;
+  object-position: center 30%;
   transform: translateX(-1px);
 }
 .excellence-photo-placeholder {
@@ -1587,8 +1588,10 @@ section { position: relative; }
   object-position: center top;
   transition: transform 0.5s var(--ease);
 }
-.team-card:first-child .team-photo img { transform: scale(1.12); }
-.team-card:first-child:hover .team-photo img { transform: scale(1.12); }
+/* Wider shot than the other two portraits: zoom in so head size and
+   headroom match theirs */
+.team-card:first-child .team-photo img { transform: scale(1.5); transform-origin: 62% 67%; }
+.team-card:first-child:hover .team-photo img { transform: scale(1.5); }
 .team-card:hover .team-photo img { transform: scale(1.06); }
 
 .team-social {
