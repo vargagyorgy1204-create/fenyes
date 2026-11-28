@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=49">
+<link rel="stylesheet" href="css/style.css?v=50">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');</script>
 </head>
 <body>
@@ -184,43 +184,29 @@
 </section>
 
 <!-- ===================== BEFORE / AFTER ===================== -->
-<section class="section before-after" id="elotte-utana">
-  <div class="container">
-    <div class="section-head">
-      <h2 data-reveal="heading">Lássa a különbséget saját szemével</h2>
-      <p data-reveal="rise">Húzza el a csúszkát, és nézze meg, milyen átalakuláson megy át egy tér a mi kezünk nyomán.</p>
-    </div>
-
-    <div
-      class="ba-slider" data-reveal="fog"
-      id="baSlider"
-      role="group"
-      aria-label="Előtte és utána kép összehasonlító csúszka"
-    >
+<section class="before-after" id="elotte-utana">
+  <div class="ba-stage" id="baStage">
+    <div class="ba-slider" data-reveal="fog" id="baSlider" role="group" aria-label="Előtte–utána összehasonlítás">
       <div class="ba-img ba-img--after">
-        <img src="images/pic3-1000.webp" srcset="images/pic3-700.webp 700w, images/pic3-1000.webp 1000w, images/pic3-1376.webp 1376w" sizes="(max-width: 560px) 460px, (max-width: 948px) calc(100vw - 48px), 900px" alt="Ragyogóan tiszta konyha takarítás után" width="1000" height="558" loading="lazy" decoding="async">
+        <img src="images/pic3-1000.webp" srcset="images/pic3-700.webp 700w, images/pic3-1000.webp 1000w, images/pic3-1376.webp 1376w" sizes="(max-width: 640px) 1150px, 100vw" alt="Ragyogóan tiszta konyha takarítás után" width="1000" height="558" loading="lazy" decoding="async">
       </div>
       <div class="ba-img ba-img--before" id="baBeforeImg">
-        <img src="images/pic2-1000.webp" srcset="images/pic2-700.webp 700w, images/pic2-1000.webp 1000w, images/pic2-1376.webp 1376w" sizes="(max-width: 560px) 460px, (max-width: 948px) calc(100vw - 48px), 900px" alt="Takarítás előtti konyha" width="1000" height="558" loading="lazy" decoding="async">
+        <img src="images/pic2-1000.webp" srcset="images/pic2-700.webp 700w, images/pic2-1000.webp 1000w, images/pic2-1376.webp 1376w" sizes="(max-width: 640px) 1150px, 100vw" alt="Takarítás előtti konyha" width="1000" height="558" loading="lazy" decoding="async">
       </div>
-
-      <span class="ba-tag ba-tag--before">Előtte</span>
-      <span class="ba-tag ba-tag--after">Utána</span>
-
       <div class="ba-divider" id="baDivider">
-        <button
-          type="button"
-          class="ba-handle"
-          id="baHandle"
-          role="slider"
-          aria-label="Előtte/utána csúszka"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="50"
-          aria-orientation="horizontal"
-        >
-          <i data-lucide="move-horizontal" class="icon"></i>
+        <button type="button" class="ba-handle" id="baHandle" role="slider" aria-label="Előtte–utána összehasonlítás" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal">
+          <i data-lucide="chevrons-left-right" class="icon" aria-hidden="true"></i>
         </button>
+        <span class="ba-hint" aria-hidden="true"><i data-lucide="hand" class="icon icon--sm"></i>Húzza</span>
+      </div>
+    </div>
+    <div class="ba-head">
+      <div class="container">
+        <h2 data-reveal="heading">Lássa a különbséget saját szemével</h2>
+        <div class="ba-tags">
+          <span class="ba-tag">Előtte</span>
+          <span class="ba-tag">Utána</span>
+        </div>
       </div>
     </div>
   </div>
@@ -612,7 +598,7 @@
 </button>
 
 <script src="https://unpkg.com/lucide@1.83.0/dist/umd/lucide.min.js"></script>
-<script src="js/script.js?v=13"></script>
+<script src="js/script.js?v=14"></script>
 <script src="js/motion.js?v=2" defer></script>
 </body>
 </html>

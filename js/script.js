@@ -94,8 +94,14 @@
         if (entry.intersectionRatio >= 0.55) entry.target.classList.add('is-in');
       });
     }, { threshold: 0.55 });
+    var enterBig = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.intersectionRatio >= 0.4) targets.get(entry.target).forEach(function (el) { el.classList.add('is-in'); });
+      });
+    }, { threshold: 0.4 });
     targets.forEach(function (_, watch) {
-      (watch.getAttribute('data-reveal') === 'polish' ? enterLate : enter).observe(watch);
+      var late = watch.getAttribute('data-reveal') === 'polish';
+      (watch.id === 'baSlider' ? enterBig : late ? enterLate : enter).observe(watch);
       leave.observe(watch);
     });
   } else {
@@ -213,37 +219,99 @@
 
   /* Before / after slider */
   var slider = document.getElementById('baSlider');
+  var stage = document.getElementById('baStage');
   var before = document.getElementById('baBeforeImg');
   var divider = document.getElementById('baDivider');
   var handle = document.getElementById('baHandle');
   if (slider) {
-    var position = function (pct) {
-      pct = Math.min(100, Math.max(0, pct));
+    var used = false;
+    var nudgeFrame = 0;
+    var nudgeTimer = 0;
+
+    var draw = function (pct) {
       before.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
       divider.style.left = pct + '%';
+    };
+    var position = function (pct) {
+      pct = Math.min(100, Math.max(0, pct));
+      draw(pct);
       handle.setAttribute('aria-valuenow', Math.round(pct));
     };
-    var fromEvent = function (e) {
+    var stopNudge = function () {
+      clearTimeout(nudgeTimer);
+      cancelAnimationFrame(nudgeFrame);
+    };
+    // the visitor has it now: the hint never comes back
+    var markUsed = function () {
+      if (used) return;
+      used = true;
+      stopNudge();
+      stage.classList.add('is-used');
+    };
+    // two gentle loops of 24px to each side; the slider's value is not changed
+    var nudge = function () {
+      var amp = (24 / slider.offsetWidth) * 100;
+      var start = null;
+      nudgeFrame = requestAnimationFrame(function step(time) {
+        if (start === null) start = time;
+        var t = (time - start) / 2400;
+        if (t >= 1 || used) { if (!used) draw(50); return; }
+        draw(50 + amp * Math.sin(t * Math.PI * 4));
+        nudgeFrame = requestAnimationFrame(step);
+      });
+    };
+
+    new IntersectionObserver(function (entries) {
+      var visible = entries[0].intersectionRatio >= 0.4;
+      stage.classList.toggle('is-visible', visible);
+      stopNudge();
+      if (!used) draw(50);
+      if (visible && motion && !used) nudgeTimer = setTimeout(nudge, 1200);
+    }, { threshold: [0, 0.4] }).observe(stage);
+
+    var fromX = function (x) {
       var rect = slider.getBoundingClientRect();
-      position(((e.clientX - rect.left) / rect.width) * 100);
+      position(((x - rect.left) / rect.width) * 100);
     };
-    var stop = function () {
-      window.removeEventListener('pointermove', fromEvent);
-      window.removeEventListener('pointerup', stop);
-      window.removeEventListener('pointercancel', stop);
-    };
+    // The picture fills the screen on phones, so a vertical swipe over it must
+    // scroll the page without moving the divider.
     slider.addEventListener('pointerdown', function (e) {
-      window.addEventListener('pointermove', fromEvent);
-      window.addEventListener('pointerup', stop);
-      window.addEventListener('pointercancel', stop);
-      fromEvent(e);
-      e.preventDefault();
-      handle.focus();
+      var startX = e.clientX, startY = e.clientY;
+      var dragging = e.pointerType === 'mouse' || handle.contains(e.target);
+      var move = function (ev) {
+        if (!dragging) {
+          var dx = Math.abs(ev.clientX - startX), dy = Math.abs(ev.clientY - startY);
+          if (dx < 8 || dx < dy) return;
+          dragging = true;
+        }
+        markUsed();
+        fromX(ev.clientX);
+      };
+      var end = function (ev) {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', end);
+        window.removeEventListener('pointercancel', end);
+        // a plain tap jumps there
+        if (ev.type === 'pointerup' && !dragging && Math.abs(ev.clientY - startY) < 8) {
+          markUsed();
+          fromX(ev.clientX);
+        }
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
+      if (dragging) {
+        markUsed();
+        fromX(e.clientX);
+        e.preventDefault();
+        handle.focus({ preventScroll: true });
+      }
     });
     handle.addEventListener('keydown', function (e) {
       var now = Number(handle.getAttribute('aria-valuenow'));
       var next = { ArrowLeft: now - 5, ArrowDown: now - 5, ArrowRight: now + 5, ArrowUp: now + 5, Home: 0, End: 100 }[e.key];
       if (next === undefined) return;
+      markUsed();
       position(next);
       e.preventDefault();
     });

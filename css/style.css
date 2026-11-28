@@ -327,21 +327,44 @@ html.motion .ha .rd-in { transform: translateY(18px); }
 }
 
 /* ==========================================================================
-   Before / after
+   Before / after: edge to edge, heading over the picture
    ========================================================================== */
-.before-after { background: var(--pane); overflow: clip; }
-.ba-slider { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #fff; box-shadow: var(--shadow-pane); user-select: none; touch-action: pan-y; cursor: ew-resize; }
+.before-after { position: relative; overflow: clip; background: var(--ink-deep); }
+.ba-stage { position: relative; height: clamp(560px, 100vh, 900px); height: clamp(560px, 100svh, 900px); }
+.ba-slider { position: relative; width: 100%; height: 100%; overflow: hidden; user-select: none; touch-action: pan-y; cursor: ew-resize; }
 .ba-img { position: absolute; inset: 0; }
 .ba-img img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .ba-img--after { z-index: 1; }
 .ba-img--before { z-index: 2; clip-path: inset(0 50% 0 0); }
-.ba-tag { position: absolute; top: var(--sp-4); z-index: 3; padding: 6px 16px; font-size: 13px; font-weight: 600; color: #fff; background: rgba(8, 31, 51, 0.78); border-radius: var(--radius-pill); pointer-events: none; }
-.ba-tag--before { left: var(--sp-4); }
-.ba-tag--after { right: var(--sp-4); }
+
+/* heading and tags sit on a dark wash, so white text keeps its contrast on the bright kitchen */
+.ba-head { position: absolute; top: 0; left: 0; right: 0; z-index: 7; padding: var(--sp-7) 0 var(--sp-9); pointer-events: none; background: linear-gradient(180deg, rgba(8, 31, 51, 0.82) 0%, rgba(8, 31, 51, 0.66) 55%, rgba(8, 31, 51, 0) 100%); }
+.ba-head h2 { max-width: 16ch; color: #fff; }
+/* the picture is a full screen tall, so keep the heading clear of the sticky header */
+@media (min-width: 641px) {
+  .ba-head { padding: 118px 0 var(--sp-8); }
+  .ba-head .ba-tags { margin-top: var(--sp-4); }
+}
+.ba-tags { display: flex; justify-content: space-between; margin-top: var(--sp-5); }
+.ba-tag { padding: 6px 16px; font-size: 13px; font-weight: 600; color: #fff; background: rgba(8, 31, 51, 0.82); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: var(--radius-pill); }
+
 .ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; z-index: 4; width: 0; pointer-events: none; }
 .ba-divider::before { content: ''; position: absolute; top: 0; bottom: 0; left: -2px; width: 4px; background: #fff; }
-.ba-handle { position: absolute; top: 50%; left: 0; translate: -50% -50%; width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; background: #fff; color: var(--water); border: 0; border-radius: 50%; box-shadow: var(--shadow-pane); pointer-events: all; cursor: ew-resize; }
-@media (max-width: 560px) { .ba-slider { aspect-ratio: 4 / 3; } .ba-handle { width: 44px; height: 44px; } }
+.ba-handle { position: absolute; top: 58%; left: 0; translate: -50% -50%; width: 56px; height: 56px; display: inline-flex; align-items: center; justify-content: center; background: #fff; color: var(--water); border: 0; border-radius: 50%; box-shadow: var(--shadow-pane); pointer-events: all; touch-action: none; cursor: ew-resize; }
+.ba-handle .icon { width: 26px; height: 26px; }
+.ba-handle::after { content: ''; position: absolute; inset: -2px; border: 2px solid #fff; border-radius: 50%; opacity: 0; pointer-events: none; }
+.ba-hint { position: absolute; top: 58%; left: 40px; translate: 0 -50%; display: inline-flex; align-items: center; gap: var(--sp-2); padding: 8px 14px; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--ink); background: #fff; border-radius: var(--radius-pill); box-shadow: var(--shadow-pane); transition: opacity 0.3s, visibility 0.3s; }
+.ba-stage.is-used .ba-hint { opacity: 0; visibility: hidden; }
+html.motion .ba-stage.is-visible:not(.is-used) .ba-handle::after { animation: ba-pulse 1.8s var(--ease-in) infinite; }
+@keyframes ba-pulse { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
+@media (max-width: 640px) {
+  .ba-stage { height: 75vh; height: 75svh; }
+  .ba-head { padding: var(--sp-6) 0 var(--sp-8); }
+  .ba-head h2 { font-size: 32px; }
+  .ba-handle { width: 48px; height: 48px; }
+  .ba-handle, .ba-hint { top: 66%; }
+  .ba-hint { left: 36px; }
+}
 
 /* ==========================================================================
    About
@@ -664,6 +687,11 @@ html.motion [data-reveal="polish"].is-in .glint--3 { animation-delay: 1.95s; }
   html.motion [data-reveal="polish"].is-in .glint--1 { animation-delay: var(--dur); }
 }
 
+
+/* the comparison un-fogs like the hero, and its heading rises with the sweep */
+html.motion [data-reveal="fog"].ba-slider::after { background: linear-gradient(rgba(236, 246, 252, 0.55), rgba(236, 246, 252, 0.55)), url('../images/ba-frost.webp') center / cover; }
+html.motion .ba-head h2:not(.is-in) { transform: translateY(24px); }
+html.motion .ba-head h2.is-in { transform: none; transition: clip-path var(--dur-wipe) var(--ease-wipe), transform var(--dur) var(--ease-in); }
 
 html.lenis, html.lenis body { height: auto; }
 html.lenis { scroll-behavior: auto; }
