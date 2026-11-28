@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=40">
+<link rel="stylesheet" href="css/style.css?v=41">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');</script>
 </head>
 <body>
@@ -281,7 +281,7 @@
         <span class="step-num">1</span>
         <span class="step-icon"><i data-lucide="clipboard-list" class="icon" aria-hidden="true"></i></span>
         <h3>Kérjen ajánlatot online</h3>
-        <p>Töltse ki az ajánlatkérő űrlapot, és hamarosan felvesszük Önnel a kapcsolatot. Válassza ki a kívánt szolgáltatást, és írja le, miben segíthetünk — az időpontot és a részleteket közösen egyeztetjük, így előre tudja, mire számíthat.</p>
+        <p>Töltse ki az ajánlatkérő űrlapot, és 24 órán belül felvesszük Önnel a kapcsolatot. Válassza ki a kívánt szolgáltatást, és írja le, miben segíthetünk — az időpontot és a részleteket közösen egyeztetjük, így előre tudja, mire számíthat.</p>
       </li>
       <li class="step" data-reveal="rise">
         <span class="step-num">2</span>
@@ -491,11 +491,8 @@
             <label for="qMessage">Üzenet (nem kötelező)</label>
             <textarea id="qMessage" name="message" rows="4" placeholder="Írja le röviden, miben segíthetünk…"></textarea>
           </div>
-          <label class="consent field--wide">
-            <input type="checkbox" name="consent" required>
-            <span>Elfogadom az adatkezelési tájékoztatót.</span>
-          </label>
           <button type="submit" class="btn btn-primary quote-submit field--wide">Árajánlatot kérek <i data-lucide="arrow-right" class="icon icon--sm" aria-hidden="true"></i></button>
+          <p class="quote-note field--wide">Demó űrlap — az adatok nem kerülnek elküldésre.</p>
       </form>
       <div class="quote-success" id="quoteSuccess" tabindex="-1">
         <span class="quote-success-icon" aria-hidden="true" hidden><i data-lucide="check" class="icon icon--lg" aria-hidden="true"></i></span>

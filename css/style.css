@@ -474,16 +474,15 @@ html.motion .ha .rd-in { transform: translateY(18px); }
 .select-wrap .icon { position: absolute; top: 50%; right: 14px; translate: 0 -50%; pointer-events: none; }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid transparent; border-color: var(--water); background: #fff; box-shadow: 0 0 0 3px rgba(11, 110, 138, 0.35); }
 .field :user-invalid { border-color: #B42318; }
-.consent { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; font-size: 14.5px; cursor: pointer; }
-.consent input { width: 20px; height: 20px; flex-shrink: 0; margin: 0; accent-color: var(--water); }
 .quote-submit { justify-self: end; }
+.quote-note { margin-top: calc(var(--sp-2) * -1); font-size: 13.5px; text-align: right; }
 .quote-success { text-align: center; }
 .quote-success:focus { outline: none; }
 .quote-card.is-sent { justify-content: center; align-items: center; }
 .quote-success-icon { width: 72px; height: 72px; display: inline-grid; place-items: center; margin-bottom: var(--sp-5); background: var(--water); color: #fff; border-radius: 50%; }
 .quote-success p { max-width: 360px; font-family: var(--font-display); font-size: 24px; line-height: 1.35; color: var(--ink); }
 @media (max-width: 900px) { .quote-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'card' 'extra'; grid-template-rows: none; } }
-@media (max-width: 640px) { .quote-card { padding: var(--sp-5) 20px; } .quote-form { grid-template-columns: 1fr; } .quote-submit { justify-self: stretch; } }
+@media (max-width: 640px) { .quote-card { padding: var(--sp-5) 20px; } .quote-form { grid-template-columns: 1fr; } .quote-submit { justify-self: stretch; } .quote-note { text-align: center; } }
 
 /* ==========================================================================
    Footer
