@@ -19,7 +19,8 @@ A weboldal egy modern, professzionális takarítási szolgáltató cég landing 
 - **Vélemények** – görgethető ügyfél-testimonial kártyák
 - **CTA banner** – gyors kapcsolatfelvételi felhívás
 - **Csapat** – munkatársak bemutatása fotókkal
-- **Hírlevél feliratkozás**
+- **Árajánlatkérő űrlap** – demó, nem küld adatot
+- **Hírlevél feliratkozás** – demó
 - **Lábléc** – elérhetőségek, gyors linkek, közösségi média
 
 ## Technológia
@@ -39,6 +40,8 @@ Tiszta, függőségmentes front-end stack — nincs build lépés, nincs keretre
 ├── js/
 │   └── script.js        # Interaktivitás (menü, görgetési effektek, csúszka, űrlapok)
 ├── images/               # Optimalizált fotók (hero, csapat, ügyfelek, szolgáltatások)
+├── fonts/               # Saját tárhelyű betűtípusok (Inter, Space Grotesk)
+├── og-image.jpg         # Megosztási kép (1200x630)
 └── .gitignore
 ```
 

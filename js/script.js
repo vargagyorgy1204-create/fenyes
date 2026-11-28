@@ -266,6 +266,34 @@
   }
 
   /* ---------------------------------------------------------
+     Demo quote form: nothing is sent
+  --------------------------------------------------------- */
+  var quoteForm = document.getElementById('quoteForm');
+  if (quoteForm) {
+    var quoteStatus = document.getElementById('quoteStatus');
+    quoteForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      quoteForm.reset();
+      quoteStatus.textContent = 'Köszönjük! Ez egy demó oldal, az űrlap nem küld adatot.';
+    });
+    quoteForm.addEventListener('input', function () { quoteStatus.textContent = ''; });
+  }
+
+  /* ---------------------------------------------------------
+     Pause looping animations while their section is off screen
+  --------------------------------------------------------- */
+  if ('IntersectionObserver' in window) {
+    var pauseObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+      });
+    });
+    document.querySelectorAll('.hero, .testimonials, .cta-banner').forEach(function (el) {
+      pauseObserver.observe(el);
+    });
+  }
+
+  /* ---------------------------------------------------------
      Demo social buttons: pop only, nothing opens
   --------------------------------------------------------- */
   document.querySelectorAll('.social-demo').forEach(function (button) {
