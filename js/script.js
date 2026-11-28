@@ -114,6 +114,7 @@
   if (stepList && motion) {
     var steps = Array.prototype.slice.call(stepList.children);
     var wide = window.matchMedia('(min-width: 901px)');
+    var stepsCta = document.getElementById('stepsCta');
     var queued = false;
 
     // desktop: progress follows the scroll, so it also runs backwards
@@ -126,6 +127,7 @@
       steps.forEach(function (step, i) {
         step.classList.toggle('is-lit', p > 0.01 && p >= i / (steps.length - 1) - 0.005);
       });
+      stepsCta.classList.toggle('is-lit', p >= 0.995);
     };
     document.addEventListener('scroll', function () {
       if (!queued) { queued = true; requestAnimationFrame(drawSteps); }
@@ -148,19 +150,25 @@
         }
         step.style.setProperty('--d', wait + 's');
         step.classList.add('is-lit');
+        if (i === steps.length - 1) {
+          stepsCta.style.setProperty('--d', wait + 's');
+          stepsCta.classList.add('is-lit');
+        }
       });
     }, { rootMargin: '0px 0px -18% 0px' });
-    // reset once the whole list is off screen, so it replays
+    // reset once the whole section is off screen, so it replays
     new IntersectionObserver(function (entries) {
       if (wide.matches || entries[0].isIntersecting) return;
+      stepsCta.classList.remove('is-lit');
       steps.forEach(function (step) {
         step.classList.remove('is-lit', 'is-drawn');
         stepIn.unobserve(step.firstElementChild);
         stepIn.observe(step.firstElementChild);
       });
-    }).observe(stepList);
+    }).observe(stepList.closest('section'));
 
     var resetSteps = function () {
+      stepsCta.classList.remove('is-lit');
       steps.forEach(function (step) {
         step.classList.remove('is-lit', 'is-drawn');
         step.removeAttribute('style');

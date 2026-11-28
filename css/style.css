@@ -397,7 +397,9 @@ html.motion .ba-stage.is-visible:not(.is-used) .ba-handle::after { animation: ba
 /* ==========================================================================
    Steps (a real sequence, so numbered)
    ========================================================================== */
-.steps { background: linear-gradient(180deg, var(--pane), var(--paper)); }
+.steps { background: linear-gradient(180deg, var(--pane), var(--paper)); padding-bottom: var(--sp-8); }
+.steps + .reviews { padding-top: clamp(64px, 6vw, 80px); }
+.steps-cta { display: flex; justify-content: center; margin-top: var(--sp-8); }
 .steps-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-7); align-items: end; max-width: none; }
 .steps-head p { margin: 0 0 6px; }
 .step-list { --gap: var(--sp-6); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
@@ -405,13 +407,13 @@ html.motion .ba-stage.is-visible:not(.is-used) .ba-handle::after { animation: ba
 /* one segment per step, from its circle to the next, so the line stops at the last circle */
 .step:not(:last-child)::before { content: ''; position: absolute; top: 27px; left: 56px; width: calc(100% + var(--gap) - 56px); height: 2px; background: var(--water); transform-origin: left; }
 .step-num { position: relative; width: 56px; height: 56px; display: grid; place-items: center; font-family: var(--font-display); font-size: 28px; color: #fff; background: var(--water); border: 2px solid var(--water); border-radius: 50%; }
-.step h3 { margin-top: var(--sp-5); font-family: var(--font-display); font-weight: 300; font-size: 28px; }
+.step h3 { margin-top: 56px; font-family: var(--font-display); font-weight: 300; font-size: 28px; }
 .step p { margin-top: var(--sp-3); max-width: 34ch; font-size: 15px; }
 @media (max-width: 900px) {
   .steps-head { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
   .steps-head p { margin: 0; }
   .step-list { --gap: var(--sp-7); grid-template-columns: minmax(0, 1fr); }
-  .step { min-height: 56px; padding-left: 80px; }
+  .step { min-height: 56px; padding-left: 88px; }
   .step:not(:last-child)::before { top: 56px; left: 27px; width: 2px; height: calc(100% + var(--gap) - 56px); transform-origin: top; }
   .step-num { position: absolute; left: 0; top: 0; }
   .step h3 { margin: 0; padding-top: 12px; }
@@ -429,6 +431,10 @@ html.motion .step.is-lit .step-num span { opacity: 1; transform: none; transitio
 html.motion .step.is-lit .step-num::after { animation: step-glow var(--dur) var(--ease-in) var(--d, 0s) both; }
 html.motion .step.is-lit h3, html.motion .step.is-lit p { opacity: 1; transform: none; transition: opacity var(--dur) var(--ease-in), transform var(--dur) var(--ease-in); transition-delay: calc(var(--d, 0s) + var(--stagger)); }
 html.motion .step.is-lit p { transition-delay: calc(var(--d, 0s) + var(--stagger) * 2); }
+/* the button rises with the last step */
+html.motion .steps-cta { opacity: 0; transform: translateY(20px); }
+html.motion .steps-cta.is-lit, html.motion .steps-cta:focus-within { opacity: 1; transform: none; }
+html.motion .steps-cta.is-lit { transition: opacity var(--dur) var(--ease-in), transform var(--dur) var(--ease-in); transition-delay: calc(var(--d, 0s) + var(--stagger) * 3); }
 @keyframes step-glow { 0% { opacity: 0; transform: scale(0.7); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.45); } }
 @media (min-width: 901px) {
   html.motion .step::before { transform: scaleX(clamp(0, calc(var(--p, 0) * 3 - var(--n, 0)), 1)); }
