@@ -88,7 +88,16 @@
         if (!entry.isIntersecting) targets.get(entry.target).forEach(function (el) { el.classList.remove('is-in'); });
       });
     }, { rootMargin: '80px 0px 80px 0px', threshold: 0 });
-    targets.forEach(function (_, watch) { enter.observe(watch); leave.observe(watch); });
+    // the counter photo starts only when its lower part (the counter) is in view
+    var enterLate = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.intersectionRatio >= 0.55) entry.target.classList.add('is-in');
+      });
+    }, { threshold: 0.55 });
+    targets.forEach(function (_, watch) {
+      (watch.getAttribute('data-reveal') === 'polish' ? enterLate : enter).observe(watch);
+      leave.observe(watch);
+    });
   } else {
     root.classList.remove('motion');
     motion = false;
@@ -104,7 +113,6 @@
         var el = entry.target;
         var target = parseInt(el.getAttribute('data-target'), 10);
         var start = null;
-        el.textContent = '0';
         requestAnimationFrame(function step(time) {
           if (start === null) start = time;
           var t = Math.min((time - start) / 1600, 1);
@@ -113,7 +121,10 @@
         });
       });
     }, { threshold: 0.6 });
-    counters.forEach(function (el) { countObserver.observe(el); });
+    counters.forEach(function (el) {
+      el.textContent = '0'; // start from zero before it is ever seen
+      countObserver.observe(el);
+    });
   }
 
   /* Reviews marquee, with a pause button */
