@@ -308,7 +308,8 @@
   /* ---------------------------------------------------------
      Active nav link on scroll (scrollspy)
   --------------------------------------------------------- */
-  var sections = ['top', 'rolunk', 'szolgaltatasok', 'velemenyek', 'csapat', 'kapcsolat']
+  // Page order matters: the last section above the header wins
+  var sections = ['top', 'szolgaltatasok', 'rolunk', 'velemenyek', 'csapat', 'arajanlat']
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
 
