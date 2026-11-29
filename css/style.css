@@ -359,6 +359,8 @@ html.motion .ba-stage.is-visible:not(.is-used) .ba-handle::after { animation: ba
 @keyframes ba-pulse { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
 @media (max-width: 640px) {
   .ba-stage { height: 75vh; height: 75svh; }
+  /* the tall crop shows a third of the kitchen: take it where the mess is */
+  .ba-img img { object-position: 14% center; }
   .ba-head { padding: var(--sp-6) 0 var(--sp-8); }
   .ba-head h2 { font-size: 32px; }
   .ba-handle { width: 48px; height: 48px; }
