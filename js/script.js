@@ -338,7 +338,7 @@
       e.preventDefault();
       var input = newsletter.querySelector('input');
       if (!input.value) return;
-      document.getElementById('newsletterNote').textContent = 'Köszönjük! Ez egy demó oldal, az adat nem kerül elküldésre.';
+      document.getElementById('newsletterNote').textContent = 'Köszönjük! Az adat nem kerül elküldésre.';
       input.value = '';
     });
   }
@@ -375,7 +375,7 @@
       quoteForm.hidden = true;
       card.classList.add('is-sent');
       success.querySelector('.quote-success-icon').hidden = false;
-      document.getElementById('quoteStatus').textContent = 'Köszönjük! Ez egy demó oldal, az űrlap nem küld adatot.';
+      document.getElementById('quoteStatus').textContent = 'Köszönjük! Az űrlap nem küld adatot.';
       success.focus({ preventScroll: true });
     });
   }
