@@ -10,7 +10,7 @@ Static HTML/CSS/JS, deployed to GitHub Pages from `main`.
 - Keep reports short: what changed, anything I must check, commit hash.
 
 ## Contacts and honesty (same rules as the other demos)
-- E-mail: `info@fenyestakaritas.hu` as plain text, never `mailto:`. Form e-mail placeholder: `nev@pelda.hu`.
+- Demo sites show no e-mail address — phone placeholder + form only. `nev@pelda.hu` is allowed only as the form placeholder. (`fenyestakaritas.hu` belongs to a real business.)
 - Address: `Budapest, XI. kerület` only, never a street. No map pointing to a real address.
 - Phone: `+36 30 000 0000` (a `tel:` link is fine).
 - The footer holds the ONE concept sentence: "Koncepció weboldal a VarBro portfóliójához; az elérhetőségek, a vélemények és a számadatok illusztrációk." plus the "Made by VarBro" pill to https://varbro.pro.
